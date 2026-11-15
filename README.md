@@ -2,6 +2,22 @@
 
 Your journey, guided. A Flutter passenger app with crew GPS tracking and an operator workspace, backed by a Python API.
 
+## Hosted testing release
+
+The backend is live at **https://sarathy-demo-api.onrender.com**, with
+[API documentation](https://sarathy-demo-api.onrender.com/docs) and a
+[readiness check](https://sarathy-demo-api.onrender.com/readyz).
+The source is on [feat/passenger-demo-render](https://github.com/Altair-Q7/Transit-App/tree/feat/passenger-demo-render).
+
+The Android demo build uses this hosted API. **More → Try the demo** offers one
+operator and two crew accounts; passengers browse as guests. This explicit
+testing build can prefill the disposable demo password. Normal builds carry no
+staff password. See [Demo testing](docs/demo-testing.md).
+
+All three Render resources are free. Cold starts are expected; the current free
+database expires **15 December 2026**. A public pilot still needs verified routes
+and device field testing.
+
 ## Start here
 
 You only need to learn three folders:
@@ -59,4 +75,4 @@ The demo branding, launcher artwork, themes, and passenger/crew/operator flows l
 
 ## Current limits
 
-Sample stops and straight route segments need operator verification. Arrivals use recent GPS and route distance; schedules, traffic prediction and transfer planning need additional data. Public data refreshes every five seconds. Web GPS works while the page is active; Android/iOS screen-lock behavior needs testing on fleet devices. English is the current UI language. The Render Blueprint prepares a temporary free testing environment; a checked-in configuration is not evidence of a live deployment. [Readiness](docs/readiness.md) tracks validation and remaining release work.
+Sample stops and straight route segments need operator verification. Arrivals use recent GPS and route distance; schedules, traffic prediction and transfer planning need additional data. Live data refreshes every five seconds; provider capabilities refresh less frequently. Web GPS works while the page is active; Android/iOS screen-lock behavior needs testing on fleet devices. English is the current UI language. [Readiness](docs/readiness.md) records validation and remaining release work.

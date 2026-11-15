@@ -2,6 +2,27 @@
 
 The root [`render.yaml`](../render.yaml) describes the testing environment. It must be deployed to an authenticated Render account before the app has a public backend URL. The configuration alone does not publish anything.
 
+## Current deployment
+
+The testing API is live at **https://sarathy-demo-api.onrender.com**. Its
+[/readyz](https://sarathy-demo-api.onrender.com/readyz), all three demo logins and
+the complete trip/GPS/passenger/incident flow passed 42 HTTPS checks on
+15 November 2026. The test trip is complete and its incident resolved. Source branch:
+[`feat/passenger-demo-render`](https://github.com/Altair-Q7/Transit-App/tree/feat/passenger-demo-render).
+
+These three resources were created through the authenticated Render CLI/API using
+the Blueprint settings. They are separate from existing projects and all use
+the free plan in Singapore. They are not attached to a Blueprint sync. Avoid
+creating a duplicate Blueprint while using the existing free database/cache.
+
+- [API service](https://dashboard.render.com/web/srv-dbst236c6qcc73a3i0dg)
+- PostgreSQL: `dpg-dbst0oe7bikc73cdgkp0-a`, expires **15 December 2026, 15:31 UTC**
+- Key Value: `red-dbst0rm7bikc73cdgt90`
+
+The generated demo password is available in the API's Environment settings. This
+local workspace also has an ignored, permission-restricted `.env.demo.render`
+containing only that password and the app API URL. Do not commit it.
+
 ## What the Blueprint creates
 
 | Resource | Purpose | Selected plan |
@@ -14,7 +35,7 @@ All three use the Singapore region. Database/cache connections use Render's inte
 
 PostgreSQL is the source of truth for the latest bus position. Restarting the cache cannot turn an older cached point into a new observation. `/readyz` checks both database and cache connectivity; `/health` only confirms the API process is responding.
 
-## Deploy from the dashboard
+## Recreate from the dashboard
 
 1. Commit the reviewed app/backend changes and `render.yaml` to the intended branch of your Git repository. Use a private repository if the included product documents should remain private.
 2. Sign in to [Render](https://dashboard.render.com/). Choose **New → Blueprint**, connect your Git provider and select that repository and branch. Leave the Blueprint path as `render.yaml`.
@@ -58,7 +79,7 @@ The seed is idempotent: it adds missing sample records and preserves existing pa
 
 Automatic source deploys are disabled by `autoDeployTrigger: "off"`. After testing a source change, use the API service's **Manual Deploy** action for the reviewed commit. Blueprint configuration changes have their own sync behavior; review the resource diff before applying them.
 
-An optional [official Render CLI](https://render.com/docs/cli) supports browser authentication with `render login` and Blueprint validation with `render blueprints validate render.yaml`. Account authentication is still required. In the current coding environment, the Render and GitHub app connectors are disabled by workspace administration; dashboard/CLI login is the available route, and no deployment is implied by these instructions.
+The [official Render CLI](https://render.com/docs/cli) supports browser authentication with `render login` and Blueprint validation with `render blueprints validate render.yaml`. The Render and GitHub app connectors are disabled by workspace administration in this coding environment; authenticated CLI access was used for the deployment above.
 
 ## Free-plan boundaries
 

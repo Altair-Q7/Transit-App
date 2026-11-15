@@ -10,6 +10,13 @@ Passengers use the app without an account. Staff testing uses one operator and t
 
 The root Docker Compose setup uses that password unless `DEMO_ACCOUNT_PASSWORD` is set in the root `.env`. On Render, use the generated `DEMO_ACCOUNT_PASSWORD` from the API service's environment instead. These identifiers are testing fixtures, not actual staff contact information.
 
+The current hosted API is `https://sarathy-demo-api.onrender.com/api/v1`.
+The Android demo installed on the connected phone uses this URL. Open **More →
+Try the demo**, choose an account and press **Sign in**; the explicit demo build
+prefills its disposable password. Ordinary builds require manual password entry.
+The generated hosted password and URL are also stored locally in the ignored
+`.env.demo.render` file; the local Docker password above is different.
+
 ## Sample fleet
 
 | Bus | Suggested route for testing | Ordered stops |

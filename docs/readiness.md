@@ -16,16 +16,30 @@ Testing-release update: **15 November 2026**. The original consolidation was val
 
 ## Validation record
 
-Current testing-release checks are being rerun as the UI work is completed. Keep this table tied to actual command output; it is not a claim that a Render service has been deployed.
+The following checks were completed on 15 November 2026 for the testing release.
 
 | Current check | Last confirmed result |
 |---|---|
-| Backend API/configuration/regression suite | 27 passed |
-| Render YAML structure | Validated against Render's published JSON schema |
-| Current Flutter analysis/unit/widget checks | Pending final UI validation |
-| Current browser flow, web/APK builds | Pending final UI validation |
-| Current PostgreSQL/Redis integration | Pending final deployment validation |
-| Public Render deployment | Not yet confirmed; requires account/repository access |
+| Backend API/configuration/regression suite | 28 passed |
+| Render YAML | Published JSON schema and authenticated Render Blueprint validation passed |
+| Flutter analysis/unit/widget checks | No analysis issues; 34 tests passed |
+| Web and Android debug builds | Both passed; Android uses the hosted HTTPS API |
+| Browser flow with controlled GPS | Search, favourites, direct journeys, live arrivals, crew start/upload/report/pause/resume/end, operator verification/work/resolution passed with no page errors |
+| Android 16 device startup | Updated app installed and opened on A142; hosted stops and native MapLibre map rendered |
+| Real PostgreSQL 17 / Redis 8.6 | 30 HTTP checks passed, including migrations, repeatable seeding, GPS after restart/cache loss, outage recovery and fleet/incident operations |
+| Public Render deployment | Live at https://sarathy-demo-api.onrender.com; 42 HTTPS checks passed, including all three logins, GPS/deduplication, passenger ETA/journeys, incidents and completion |
+| GitHub Actions | Flutter, backend and Render schema jobs passed on the published testing branch |
+
+The initial hosted deployment runs commit `b3b0320b1403a57e89fdcfada13847209d49d29f`.
+Later documentation/cache-ignore changes do not alter that API runtime. Resources
+are all free in Singapore. The PostgreSQL database expires on **15 December 2026
+at 15:31 UTC**. Hosted verification completed its labelled test trip and resolved
+its incident. No trips or public alerts remain active; test history is retained.
+
+The explicit Android demo build may embed only the disposable demo-fleet password
+to prefill the three account shortcuts. Treat that password as available to anyone
+holding the demo APK. Server signing keys and database credentials are never
+included. Normal Flutter builds leave `DEMO_PASSWORD` empty.
 
 The following results belong to the **4 November consolidation baseline**. They provide useful history but should not be treated as reruns of the current UI.
 
@@ -57,6 +71,7 @@ Sample route geometry and stop coordinates are labelled and need operator verifi
 - Build/test iOS on macOS. Desktop map rendering is not supported by the selected MapLibre plugin.
 - Add real schedules/GTFS and transfer planning if the pilot needs them. Current arrivals are approximate route-distance estimates, with a fallback speed, rather than schedule or traffic predictions.
 - Add Malayalam/localisation and any pilot-specific accessibility refinements. The current UI is English.
-- Establish location-history retention, monitoring, backup restore testing, HTTPS deployment, dependency updates, release signing, and app-store configuration.
+- Establish location-history retention, monitoring, backup restore testing, dependency updates, release signing, and app-store configuration.
+- Confirm Render's trusted proxy IP/CIDR configuration before increasing public traffic; the current service keeps conservative forwarded-header trust.
 
 Passenger data currently refreshes every five seconds. Crew can choose a bus/route within their operator's fleet; a vehicle-specific duty roster is future work. The optional legacy WebSocket endpoint remains process-local; the Flutter app uses database-backed HTTP reads.
