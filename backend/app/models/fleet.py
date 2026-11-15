@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean, Float, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Float, ForeignKey, Integer, JSON, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
@@ -27,6 +27,8 @@ class Route(Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     origin: Mapped[str] = mapped_column(String(255), nullable=False)
     destination: Mapped[str] = mapped_column(String(255), nullable=False)
+    shape: Mapped[list] = mapped_column(JSON, default=list)
+    is_sample: Mapped[bool] = mapped_column(Boolean, default=False)
 
     operator = relationship("Operator", back_populates="routes")
     stops = relationship("Stop", back_populates="route", order_by="Stop.sequence",

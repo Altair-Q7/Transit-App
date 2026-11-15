@@ -1,37 +1,43 @@
-"""
-JWT + password hashing utilities. Backs the "JWT/OAuth Secured" infra
-note on the architecture slide. OAuth providers can be bolted on later
-by adding routes that exchange a provider token for one of our JWTs.
+"""Password hashing and signed staff sessions.
+
+New passwords use Argon2. Existing bcrypt hashes remain readable so a database
+upgrade never invalidates a fleet's existing staff accounts.
 """
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from jose import JWTError, jwt
-from passlib.context import CryptContext
+import jwt
+from pwdlib import PasswordHash
+from pwdlib.hashers.argon2 import Argon2Hasher
+from pwdlib.hashers.bcrypt import BcryptHasher
 
 from app.core.config import settings
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+password_hash = PasswordHash((Argon2Hasher(), BcryptHasher()))
 
 
 def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+    return password_hash.hash(password)
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    try:
+        return password_hash.verify(plain_password, hashed_password)
+    except (ValueError, TypeError):
+        return False
 
 
 def create_access_token(subject: str, role: str, extra: dict[str, Any] | None = None) -> str:
-    expire = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)
-    to_encode = {"sub": subject, "role": role, "exp": expire}
+    now = datetime.now(timezone.utc)
+    payload = {"sub": subject, "role": role, "iat": now,
+               "exp": now + timedelta(minutes=settings.access_token_expire_minutes)}
     if extra:
-        to_encode.update(extra)
-    return jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)
+        payload.update(extra)
+    return jwt.encode(payload, settings.secret_key, algorithm=settings.algorithm)
 
 
 def decode_access_token(token: str) -> dict[str, Any] | None:
     try:
-        return jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])
-    except JWTError:
+        return jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm], options={"require": ["exp", "sub", "role"]})
+    except jwt.InvalidTokenError:
         return None

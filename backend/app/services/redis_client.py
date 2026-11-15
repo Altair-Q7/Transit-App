@@ -1,42 +1,72 @@
-"""
-Layer 3: The Data — Redis side.
-Used for two things per the architecture slide:
-  1. High-frequency live ETA / location caching (so MariaDB isn't hit
-     on every 5s GPS ping).
-  2. Pub/sub fan-out so any FastAPI worker can broadcast a trip update
-     to WebSocket clients connected to a *different* worker.
-"""
-import json
+"""Redis in deployment; an explicit, one-process memory adapter for learning locally."""
+import time
 from functools import lru_cache
 
 import redis.asyncio as aioredis
+from redis.asyncio.retry import Retry
+from redis.backoff import NoBackoff
 
 from app.core.config import settings
 
-LIVE_TRIP_KEY = "trip:live:{trip_id}"       # hash: lat, lng, speed, ts
-TRIP_CHANNEL = "trip:updates:{trip_id}"     # pub/sub channel
+
+class MemoryRedis:
+    def __init__(self):
+        self.data = {}
+        self.expires = {}
+
+    def _read(self, key):
+        if self.expires.get(key, float('inf')) <= time.monotonic():
+            self.data.pop(key, None)
+            self.expires.pop(key, None)
+        return self.data.get(key)
+
+    async def ping(self):
+        return True
+
+    async def get(self, key):
+        return self._read(key)
+
+    async def incr(self, key):
+        value = int(self._read(key) or 0) + 1
+        self.data[key] = value
+        return value
+
+    async def expire(self, key, seconds):
+        self.expires[key] = time.monotonic() + seconds
+
+    async def delete(self, key):
+        self.data.pop(key, None)
+        self.expires.pop(key, None)
+
+    async def hset(self, key, mapping):
+        self.data[key] = {k: str(v) for k, v in mapping.items()}
+
+    async def hgetall(self, key):
+        return self._read(key) or {}
+
+    async def publish(self, channel, payload):
+        return 0
 
 
 @lru_cache
-def get_redis() -> aioredis.Redis:
-    return aioredis.from_url(settings.redis_url, decode_responses=True)
+def get_redis():
+    if settings.storage_backend == 'memory':
+        return MemoryRedis()
+    return aioredis.from_url(settings.redis_url, decode_responses=True,
+                            socket_connect_timeout=3, socket_timeout=3,
+                            retry=Retry(NoBackoff(), 0))
 
 
-async def set_live_position(trip_id: int, lat: float, lng: float, speed_kmh: float | None, ts: str) -> None:
-    r = get_redis()
-    key = LIVE_TRIP_KEY.format(trip_id=trip_id)
-    await r.hset(key, mapping={
-        "lat": lat, "lng": lng, "speed_kmh": speed_kmh or 0, "ts": ts,
-    })
-    await r.expire(key, 60 * 30)  # auto-expire stale trips after 30 min
+async def set_live_position(trip_id, lat, lng, speed_kmh, ts):
+    client = get_redis()
+    key = f'trip:live:{trip_id}'
+    await client.hset(key, mapping={'lat': lat, 'lng': lng, 'speed_kmh': speed_kmh or 0, 'ts': ts})
+    await client.expire(key, 1800)
 
 
-async def get_live_position(trip_id: int) -> dict | None:
-    r = get_redis()
-    data = await r.hgetall(LIVE_TRIP_KEY.format(trip_id=trip_id))
-    return data or None
+async def get_live_position(trip_id):
+    return await get_redis().hgetall(f'trip:live:{trip_id}') or None
 
 
-async def publish_trip_update(trip_id: int, payload: dict) -> None:
-    r = get_redis()
-    await r.publish(TRIP_CHANNEL.format(trip_id=trip_id), json.dumps(payload))
+async def clear_live_position(trip_id):
+    await get_redis().delete(f'trip:live:{trip_id}')

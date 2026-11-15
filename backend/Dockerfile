@@ -1,20 +1,18 @@
-FROM python:3.12-slim
-
+FROM python:3.12-slim AS base
 WORKDIR /app
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    default-libmysqlclient-dev build-essential pkg-config \
-    && rm -rf /var/lib/apt/lists/*
-
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
 COPY . .
-
-# Run as a non-root user — if the app is ever compromised via a dependency
-# vulnerability, this limits what the resulting shell can touch.
-RUN useradd --create-home --uid 1000 sarathy && chown -R sarathy:sarathy /app
+RUN useradd --create-home --uid 1000 sarathy && mkdir -p /data && chown -R sarathy:sarathy /app /data
 USER sarathy
-
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+FROM base AS test
+USER root
+RUN pip install --no-cache-dir pytest==9.2.0
+USER sarathy
+CMD ["python", "-m", "pytest", "-q"]
+
+FROM base AS runtime
+CMD ["sh", "ops/start.sh"]

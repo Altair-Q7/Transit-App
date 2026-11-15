@@ -2,7 +2,7 @@
 Two related but distinct protections, both backed by Redis so they work
 correctly even when you scale the backend to multiple replicas:
 
-1. General rate limiting — a sliding-window counter per (client IP, route).
+1. General rate limiting — a fixed-window counter per (client IP, route).
 2. Login lockout — a stricter, per-identifier (email/phone) counter that
    locks an account out after N failed attempts, independent of IP, so an
    attacker can't just rotate IPs to keep guessing one account's password.

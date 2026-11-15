@@ -1,60 +1,49 @@
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+"""Freshness-aware approximate arrivals along the operator's route geometry."""
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.rate_limit import enforce_rate_limit
 from app.db.session import get_db
 from app.models.fleet import Stop
-from app.models.passenger import StopSearchLog
 from app.models.trip import Trip, TripStatus
-from app.schemas.schemas import EtaResponse
-from app.services import redis_client
-from app.services.eta_engine import estimate_eta
+from app.services.transit import latest_ping, position_view, progress_on_shape, route_shape
 
-router = APIRouter(prefix="/eta", tags=["eta"])
+router = APIRouter(prefix='/eta', tags=['eta'])
 
 
-@router.get("/{stop_id}", response_model=list[EtaResponse])
+@router.get('/{stop_id}')
 async def get_eta_for_stop(stop_id: int, request: Request, db: Session = Depends(get_db)):
-    """
-    Passenger Access (flywheel node 5): 'Search ETA'.
-    Unauthenticated by design (passengers aren't asked to log in), so this
-    is rate-limited per-IP to prevent scraping/abuse of the public endpoint.
-    """
-    await enforce_rate_limit(request, settings.rate_limit_default, bucket="eta_lookup")
-
+    await enforce_rate_limit(request, settings.rate_limit_default, 'eta')
     stop = db.get(Stop, stop_id)
     if not stop:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Stop not found")
+        raise HTTPException(404, 'Stop not found')
+    return arrivals_for_stop(db, stop)
 
-    db.add(StopSearchLog(stop_id=stop_id, query_text=stop.name))
-    db.commit()
 
-    active_trips = (
-        db.query(Trip)
-        .filter(Trip.route_id == stop.route_id, Trip.status == TripStatus.ACTIVE)
-        .all()
-    )
-
-    results: list[EtaResponse] = []
-    for trip in active_trips:
-        live = await redis_client.get_live_position(trip.id)
-        if not live:
-            continue
-
-        estimate = estimate_eta(
-            bus_lat=float(live["lat"]),
-            bus_lng=float(live["lng"]),
-            stop_lat=stop.latitude,
-            stop_lng=stop.longitude,
-            current_speed_kmh=float(live.get("speed_kmh") or 0),
-        )
-        results.append(EtaResponse(
-            trip_id=trip.id,
-            stop_id=stop_id,
-            eta_minutes=estimate["eta_minutes"],
-            confidence=estimate["confidence"],
-            distance_km=estimate["distance_km"],
-        ))
-
+def arrivals_for_stop(db: Session, stop: Stop):
+    results = []
+    shape = route_shape(stop.route)
+    stop_along, _ = progress_on_shape(stop.latitude, stop.longitude, shape)
+    for trip in db.query(Trip).filter(Trip.route_id == stop.route_id, Trip.status == TripStatus.ACTIVE).all():
+        position = position_view(latest_ping(db, trip.id))
+        distance = eta = None
+        status = 'unavailable'
+        if position:
+            along, away = progress_on_shape(position['latitude'], position['longitude'], shape)
+            if away <= 1 and along > stop_along + 0.05:
+                continue  # This bus has passed this stop in this route direction.
+            status = 'stale' if position['is_stale'] else 'unavailable'
+            if not position['is_stale'] and away <= 1:
+                distance = max(0, stop_along - along)
+                speed = position['speed_kmh']
+                effective = 0.7 * speed + 0.3 * 28 if speed and speed > 3 else 28
+                eta = round(distance / max(effective, 1) * 60, 1)
+                status = 'tracking'
+        results.append({'trip_id': trip.id, 'stop_id': stop.id, 'bus_registration': trip.bus.registration_number,
+                        'route_name': trip.route.name, 'eta_minutes': eta,
+                        'distance_km': round(distance, 2) if distance is not None else None,
+                        'confidence': 'approximate' if eta is not None else 'unavailable', 'status': status,
+                        'captured_at': position['captured_at'] if position else None})
+    results.sort(key=lambda r: r['eta_minutes'] if r['eta_minutes'] is not None else float('inf'))
     return results

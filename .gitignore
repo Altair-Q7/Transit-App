@@ -1,8 +1,22 @@
+# Local secrets and environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+# Python and local data
 __pycache__/
 *.pyc
-.env
-node_modules/
-.next/
 *.db
+.pytest_cache/
+# Flutter / Dart
 .dart_tool/
 build/
+coverage/
+# Other generated dependencies and editor caches
+node_modules/
+.next/
+.idea/
+.DS_Store
+# Keep local business plans out of the public source repository.
+docs/design/*.pdf

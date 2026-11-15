@@ -14,7 +14,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
 from starlette.middleware.base import BaseHTTPMiddleware
+from sqlalchemy import text
+from redis.exceptions import RedisError
+
+from app.services.redis_client import get_redis
 
 from app.api.v1.api import api_router
 from app.core.config import settings
@@ -87,6 +92,18 @@ app.add_middleware(RequestContextMiddleware)
 app.include_router(api_router, prefix="/api/v1")
 
 
+@app.exception_handler(RedisError)
+async def cache_unavailable(request: Request, exc: RedisError):
+    # Keep authentication/rate limits closed while allowing clients to retry a
+    # transient cache outage. Database-backed GPS history remains intact.
+    logger.warning("Cache unavailable | %s %s", request.method, request.url.path)
+    return JSONResponse(
+        status_code=503,
+        content={"detail": "Service temporarily unavailable. Please try again shortly."},
+        headers={"Retry-After": "5"},
+    )
+
+
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception):
     """
@@ -107,3 +124,24 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 @app.get("/health")
 def health():
     return {"status": "ok", "service": settings.app_name, "env": settings.env}
+
+
+@app.get("/readyz")
+async def readiness():
+    """Render health check: readiness depends on the persistent DB and cache."""
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+        await get_redis().ping()
+    except Exception:
+        return JSONResponse(status_code=503, content={"status": "starting", "service": settings.app_name})
+    return {"status": "ready", "service": settings.app_name}
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError):
+    # Never echo passwords or non-finite values from an invalid request. Besides
+    # privacy, NaN in a reflected validation error is not valid response JSON.
+    errors = [{"loc": list(error["loc"]), "msg": error["msg"], "type": error["type"]}
+              for error in exc.errors()]
+    return JSONResponse(status_code=422, content={"detail": errors})
