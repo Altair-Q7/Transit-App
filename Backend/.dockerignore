@@ -1,0 +1,7 @@
+*
+!frappe-bench-app/
+!frappe-bench-app/**
+!deploy/
+!deploy/Dockerfile
+**/__pycache__/
+**/*.pyc

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 112" role="img" aria-label="Sarathy">
+ <path fill="#FFC400" d="M82 11C65-4 32-1 17 18 1 39 13 56 37 62l13 4c17 5 12 13-1 18L5 100l-4 11 58-13c35-9 45-30 24-45-7-5-20-8-29-11-20-5-24-10-17-17 9-9 30-8 42-1z"/>
+ <path d="m19 100 18-6m12-5 12-6m0-18-12-4" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+ <rect x="37" y="17" width="43" height="40" rx="10" fill="#FFC400"/>
+ <rect x="43" y="23" width="31" height="18" rx="4" fill="#1F1F1F"/>
+ <circle cx="45" cy="49" r="3" fill="#FFF"/><circle cx="72" cy="49" r="3" fill="#FFF"/>
+ <path stroke="#FFF" stroke-width="3" stroke-linecap="round" d="M54 47h10m-10 5h10"/>
+ <path d="M35 30h-4v13h4m47-13h4v13h-4" stroke="#FFC400" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

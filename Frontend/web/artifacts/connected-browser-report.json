@@ -1,0 +1,29 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "checks": [
+    {
+      "name": "Server sign-in and MFA opened school workspace"
+    },
+    {
+      "name": "MapLibre canvas and OSM attribution visible in dark map mode",
+      "mapStatus": "1\n2\n3\n4\n1\n2\n3\n4\n1\n2\n3\n4\nOpenFreeMap © OpenMapTiles Data from OpenStreetMap\nRoute B · Edappally\nMapLibre · OpenStreetMap\nCalculate road route\nNo active GPS feed · stop positions shown\nStops only · road routing has not been calculated\n© OpenStreetMap contributors"
+    },
+    {
+      "name": "Trip displays independent crew confirmations without impersonation controls"
+    },
+    {
+      "name": "Announcement draft saved through server command"
+    },
+    {
+      "name": "Refresh token restored session and persisted draft survived browser reload"
+    },
+    {
+      "name": "School published announcement with acknowledged server status"
+    },
+    {
+      "name": "Published demo announcement withdrawn with recorded reason"
+    }
+  ],
+  "pageErrors": [],
+  "failure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').locator('.maplibregl-canvas')\u001b[22m\n\u001b[2m    - locator resolved to <canvas width=\"762\" tabindex=\"0\" height=\"348\" role=\"region\" aria-label=\"Map\" class=\"maplibregl-canvas\"></canvas>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"map-status\">No route coordinates yet. Add map positions to yo…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"map-status\">No route coordinates yet. Add map positions to yo…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    53 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"map-status\">No route coordinates yet. Add map positions to yo…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+}

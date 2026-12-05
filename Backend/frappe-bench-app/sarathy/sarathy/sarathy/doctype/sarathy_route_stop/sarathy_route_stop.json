@@ -1,0 +1,45 @@
+{
+  "doctype": "DocType",
+  "name": "Sarathy Route Stop",
+  "module": "Sarathy",
+  "engine": "InnoDB",
+  "field_order": [
+    "stop_name",
+    "time",
+    "latitude",
+    "longitude"
+  ],
+  "fields": [
+    {
+      "fieldname": "stop_name",
+      "label": "Stop Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "time",
+      "label": "Time",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "latitude",
+      "label": "Latitude",
+      "fieldtype": "Float",
+      "precision": "8"
+    },
+    {
+      "fieldname": "longitude",
+      "label": "Longitude",
+      "fieldtype": "Float",
+      "precision": "8"
+    }
+  ],
+  "permissions": [],
+  "istable": 1,
+  "track_changes": 0,
+  "allow_rename": 0,
+  "allow_import": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

@@ -1,0 +1,15 @@
+{
+  "file": "sarathy-frontend-demo-release.apk",
+  "package": "in.sarathy.schooldemo",
+  "version": "1.1.0+3",
+  "bytes": 68094730,
+  "sha256": "b090ec1205ceb998b33fe6107ad626eb618a6e14a0838af0005f20287d49d526",
+  "mode": "release",
+  "signing": "local Android development certificate",
+  "date": "2026-12-03",
+  "changes": [
+    "Semantic light/dark palettes and control contrast",
+    "Personal staff documents and restricted pending accounts",
+    "Bound local invitation activation and normalized unique contacts"
+  ]
+}

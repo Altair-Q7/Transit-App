@@ -1,0 +1,109 @@
+{
+  "doctype": "DocType",
+  "name": "Sarathy Document",
+  "module": "Sarathy",
+  "engine": "InnoDB",
+  "field_order": [
+    "school",
+    "vehicle",
+    "staff",
+    "document_name",
+    "number",
+    "expiry",
+    "status",
+    "version",
+    "file",
+    "uploaded_by",
+    "reviewed_by",
+    "reason"
+  ],
+  "fields": [
+    {
+      "fieldname": "school",
+      "label": "School",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "in_list_view": 1,
+      "options": "Sarathy School"
+    },
+    {
+      "fieldname": "vehicle",
+      "label": "Vehicle",
+      "fieldtype": "Link",
+      "options": "Sarathy Vehicle"
+    },
+    {
+      "fieldname": "staff",
+      "label": "Staff",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "document_name",
+      "label": "Document Name",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "number",
+      "label": "Number",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "expiry",
+      "label": "Expiry",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "default": "Uploaded",
+      "options": "Uploaded\nVerified\nRejected\nExpired\nSuperseded"
+    },
+    {
+      "fieldname": "version",
+      "label": "Version",
+      "fieldtype": "Int",
+      "default": "1"
+    },
+    {
+      "fieldname": "file",
+      "label": "File",
+      "fieldtype": "Attach"
+    },
+    {
+      "fieldname": "uploaded_by",
+      "label": "Uploaded By",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "reviewed_by",
+      "label": "Reviewed By",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "reason",
+      "label": "Reason",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1
+    }
+  ],
+  "istable": 0,
+  "track_changes": 1,
+  "allow_rename": 0,
+  "allow_import": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

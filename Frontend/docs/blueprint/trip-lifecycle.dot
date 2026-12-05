@@ -1,0 +1,22 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad="0.1",nodesep="0.23",ranksep="0.35",splines=polyline];
+ node [shape=box,style="rounded,filled",fontname="Times New Roman",fontsize=12,color="#BCC4CD",fillcolor="#F4F5F7",width=3.25,margin="0.12,0.10"];
+ edge [fontname="Times New Roman",fontsize=10,color="#566575",arrowsize=0.65];
+ scheduled[label="SCHEDULED\nVehicle, crew and overlap checks"];
+ ready[label="READY\nBoth crew confirmed presence",fillcolor="#FFF2C3"];
+ active[label="ACTIVE\nDriver starts; both crew online",fillcolor="#EAF4ED"];
+ interrupted[label="INTERRUPTED\nSafe stop and reason",width=1.8,fillcolor="#FFF2C3"];
+ pending[label="COMPLETION PENDING\nDriver done; Attendant still pending",fillcolor="#FFF2C3"];
+ complete[label="COMPLETED\nActual confirmations or reasoned resolution\nGPS collection stops",fillcolor="#E8F0F8"];
+ cancel[label="CANCELLED\nHistory retained",width=1.6,fillcolor="#FBEDEF"];
+ scheduled->ready[label="independent confirmation"];
+ ready->active[label="Driver only"];
+ active->pending[label="Driver ends first"];
+ pending->complete[label="Attendant confirms or School Admin resolves"];
+ active->complete[label="Both done"];
+ {rank=same;active;interrupted;}
+ active->interrupted[label="Pause"];
+ interrupted->active[label="Resume checks"];
+ {rank=same;ready;cancel;}
+ ready->cancel[style=dashed,label="Cancel"];
+}

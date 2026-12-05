@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad="0.12",nodesep="0.2",ranksep="0.28"];
+ node [shape=box,style="rounded,filled",fontname="Times New Roman",fontsize=12,color="#BCC4CD",fillcolor="#F4F5F7",width=5.2,margin="0.15,0.12"];
+ edge [color="#566575",arrowsize=0.65,fontname="Times New Roman",fontsize=10];
+ clients[label="CLIENTS\nFlutter Android: five mobile roles\nReact: School Administrator\nNative ERPNext Desk: Platform Super Administrator",fillcolor="#FFF2C3"];
+ gateway[label="HTTPS GATEWAY\nStable public API origin, TLS and permitted web origins",fillcolor="#E8F0F8"];
+ server[label="SARATHY FRAPPE APPLICATION\nAuthentication and school scope\nWorkflow commands, snapshots, GPS validation and audit",fillcolor="#E8F0F8"];
+ storage[label="PERSISTENT DATA AND SUPPORT SERVICES\nMariaDB: 24 Sarathy record types and native accounts\nSite volume: private files, configuration and keys\nRedis, workers, scheduler and websocket infrastructure"];
+ external[label="MAP SERVICES\nClients: MapLibre with OSM / OpenFreeMap streets\nServer adapter: optional Geoapify search and road routing",fillcolor="#EAF4ED"];
+ clients->gateway;gateway->server;server->storage;storage->external[style=invis];server->external[style=dashed,label="provider adapter",constraint=false];
+}

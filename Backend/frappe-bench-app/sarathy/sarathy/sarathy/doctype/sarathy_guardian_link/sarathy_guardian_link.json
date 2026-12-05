@@ -1,0 +1,57 @@
+{
+  "doctype": "DocType",
+  "name": "Sarathy Guardian Link",
+  "module": "Sarathy",
+  "engine": "InnoDB",
+  "field_order": [
+    "school",
+    "student",
+    "guardian",
+    "approved"
+  ],
+  "fields": [
+    {
+      "fieldname": "school",
+      "label": "School",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "in_list_view": 1,
+      "options": "Sarathy School"
+    },
+    {
+      "fieldname": "student",
+      "label": "Student",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "options": "Sarathy Student"
+    },
+    {
+      "fieldname": "guardian",
+      "label": "Guardian",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "options": "User"
+    },
+    {
+      "fieldname": "approved",
+      "label": "Approved",
+      "fieldtype": "Check"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1
+    }
+  ],
+  "istable": 0,
+  "track_changes": 1,
+  "allow_rename": 0,
+  "allow_import": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

@@ -1,0 +1,458 @@
+{
+  "metadata": {
+    "version": 1,
+    "fictional": true,
+    "scope": "frontend-only",
+    "demoDate": "2026-11-23",
+    "demoTime": "07:42",
+    "timezone": "Asia/Kolkata",
+    "demoPassword": "Sarathy@123",
+    "demoOtp": "246810",
+    "locationUpdateSeconds": 10
+  },
+  "school": {
+    "id": "SCH-DEMO-001",
+    "code": "SCH-DEMO-001",
+    "name": "St. Carlos Higher Secondary School",
+    "city": "Kochi",
+    "address": "School Road, Kakkanad, Kochi",
+    "phone": "+91 484 555 0100",
+    "email": "transport@stcarlos.example",
+    "status": "active",
+    "mandatoryDocumentTypes": [
+      "Registration certificate",
+      "Insurance",
+      "Fitness certificate"
+    ],
+    "reminderDays": [30, 15, 7]
+  },
+  "accounts": [
+    {
+      "id": "super-1",
+      "name": "Alex Morgan",
+      "role": "superAdmin",
+      "email": "platform@sarathy.demo",
+      "phone": "9000000000"
+    },
+    {
+      "id": "admin-1",
+      "name": "Dr. Meera Nair",
+      "role": "schoolAdmin",
+      "email": "admin@stcarlos.demo",
+      "phone": "9000000001"
+    },
+    {
+      "id": "manager-1",
+      "name": "Arun Thomas",
+      "role": "fleetManager",
+      "email": "fleet@stcarlos.demo",
+      "phone": "9000000002"
+    },
+    {
+      "id": "driver-1",
+      "name": "Ramesh Kumar",
+      "role": "driver",
+      "email": "ramesh@stcarlos.demo",
+      "phone": "9000000011"
+    },
+    {
+      "id": "driver-2",
+      "name": "Suresh Pillai",
+      "role": "driver",
+      "email": "suresh@stcarlos.demo",
+      "phone": "9000000012"
+    },
+    {
+      "id": "driver-3",
+      "name": "Bilal Mohammed",
+      "role": "driver",
+      "email": "bilal@stcarlos.demo",
+      "phone": "9000000013"
+    },
+    {
+      "id": "attendant-1",
+      "name": "Anitha Raj",
+      "role": "attendant",
+      "email": "anitha@stcarlos.demo",
+      "phone": "9000000021"
+    },
+    {
+      "id": "attendant-2",
+      "name": "Nisha Menon",
+      "role": "attendant",
+      "email": "nisha@stcarlos.demo",
+      "phone": "9000000022"
+    },
+    {
+      "id": "attendant-3",
+      "name": "Mary Thomas",
+      "role": "attendant",
+      "email": "mary@stcarlos.demo",
+      "phone": "9000000023"
+    },
+    {
+      "id": "parent-1",
+      "name": "James Joseph",
+      "role": "parent",
+      "email": "james@stcarlos.demo",
+      "phone": "9000000031",
+      "childIds": ["child-1", "child-2"]
+    },
+    {
+      "id": "parent-2",
+      "name": "Priya Menon",
+      "role": "parent",
+      "email": "priya@stcarlos.demo",
+      "phone": "9000000032",
+      "childIds": ["child-2"]
+    },
+    {
+      "id": "parent-3",
+      "name": "Fathima Ali",
+      "role": "parent",
+      "email": "fathima@stcarlos.demo",
+      "phone": "9000000033",
+      "childIds": ["child-3"]
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "bus-1",
+      "name": "Bus 01",
+      "registration": "KL 07 AB 4821",
+      "model": "Tata Starbus",
+      "capacity": 40,
+      "status": "operational",
+      "approved": true,
+      "driverId": "driver-1",
+      "attendantId": "attendant-1",
+      "odometer": 42850
+    },
+    {
+      "id": "bus-2",
+      "name": "Bus 02",
+      "registration": "KL 07 CD 4823",
+      "model": "Ashok Leyland Sunshine",
+      "capacity": 40,
+      "status": "operational",
+      "approved": true,
+      "driverId": "driver-2",
+      "attendantId": "attendant-2",
+      "odometer": 36720,
+      "serviceDue": true
+    },
+    {
+      "id": "bus-3",
+      "name": "Bus 03",
+      "registration": "KL 07 EF 4825",
+      "model": "Tata Winger",
+      "capacity": 26,
+      "status": "restricted",
+      "approved": false,
+      "driverId": "driver-3",
+      "attendantId": "attendant-3",
+      "odometer": 51240,
+      "restriction": "Insurance expired; renewed document requires school review."
+    }
+  ],
+  "staff": [
+    {
+      "id": "driver-1",
+      "role": "driver",
+      "name": "Ramesh Kumar",
+      "status": "verified",
+      "eligible": true,
+      "licenceExpiry": "2028-06-30"
+    },
+    {
+      "id": "driver-2",
+      "role": "driver",
+      "name": "Suresh Pillai",
+      "status": "verified",
+      "eligible": true,
+      "licenceExpiry": "2027-10-15"
+    },
+    {
+      "id": "driver-3",
+      "role": "driver",
+      "name": "Bilal Mohammed",
+      "status": "suspended",
+      "eligible": false,
+      "licenceExpiry": "2026-11-20",
+      "restriction": "Driving licence expired; renewal awaiting school verification."
+    },
+    {
+      "id": "attendant-1",
+      "role": "attendant",
+      "name": "Anitha Raj",
+      "status": "verified",
+      "eligible": true
+    },
+    {
+      "id": "attendant-2",
+      "role": "attendant",
+      "name": "Nisha Menon",
+      "status": "verified",
+      "eligible": true
+    },
+    {
+      "id": "attendant-3",
+      "role": "attendant",
+      "name": "Mary Thomas",
+      "status": "verified",
+      "eligible": true
+    },
+    {
+      "id": "manager-1",
+      "role": "fleetManager",
+      "name": "Arun Thomas",
+      "status": "verified",
+      "eligible": true
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "name": "Route A \u00b7 Kakkanad",
+      "code": "R01",
+      "session": "morning",
+      "distanceKm": 12.4,
+      "stops": [
+        {
+          "id": "s11",
+          "name": "Vazhakkala Junction",
+          "time": "07:30",
+          "x": 0.15,
+          "y": 0.78
+        },
+        {
+          "id": "s12",
+          "name": "Civil Station",
+          "time": "07:42",
+          "x": 0.37,
+          "y": 0.61
+        },
+        {
+          "id": "s13",
+          "name": "Kakkanad Town",
+          "time": "07:55",
+          "x": 0.59,
+          "y": 0.4
+        },
+        {
+          "id": "s14",
+          "name": "St. Carlos School",
+          "time": "08:15",
+          "x": 0.82,
+          "y": 0.18
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "name": "Route B \u00b7 Edappally",
+      "code": "R02",
+      "session": "morning",
+      "distanceKm": 15.8,
+      "stops": [
+        {
+          "id": "s21",
+          "name": "Edappally Junction",
+          "time": "07:20",
+          "x": 0.13,
+          "y": 0.8
+        },
+        {
+          "id": "s22",
+          "name": "Palarivattom",
+          "time": "07:35",
+          "x": 0.35,
+          "y": 0.63
+        },
+        {
+          "id": "s23",
+          "name": "Padamugal",
+          "time": "07:50",
+          "x": 0.6,
+          "y": 0.38
+        },
+        {
+          "id": "s24",
+          "name": "St. Carlos School",
+          "time": "08:15",
+          "x": 0.83,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "id": "route-3",
+      "name": "Route C \u00b7 Thrikkakara",
+      "code": "R03",
+      "session": "afternoon",
+      "distanceKm": 10.2,
+      "stops": [
+        {
+          "id": "s31",
+          "name": "St. Carlos School",
+          "time": "15:30",
+          "x": 0.18,
+          "y": 0.2
+        },
+        {
+          "id": "s32",
+          "name": "Bharata Mata College",
+          "time": "15:42",
+          "x": 0.4,
+          "y": 0.42
+        },
+        {
+          "id": "s33",
+          "name": "Thrikkakara Temple",
+          "time": "15:55",
+          "x": 0.65,
+          "y": 0.62
+        },
+        {
+          "id": "s34",
+          "name": "University Junction",
+          "time": "16:10",
+          "x": 0.82,
+          "y": 0.8
+        }
+      ]
+    }
+  ],
+  "children": [
+    {
+      "id": "child-1",
+      "name": "Aarav James",
+      "className": "VIII A",
+      "admissionNumber": "STC-2021-014",
+      "routeId": "route-1",
+      "stopId": "s12",
+      "vehicleId": "bus-1",
+      "parentIds": ["parent-1"]
+    },
+    {
+      "id": "child-2",
+      "name": "Diya Menon",
+      "className": "V B",
+      "admissionNumber": "STC-2023-027",
+      "routeId": "route-2",
+      "stopId": "s23",
+      "vehicleId": "bus-2",
+      "parentIds": ["parent-1", "parent-2"]
+    },
+    {
+      "id": "child-3",
+      "name": "Ishaan Ali",
+      "className": "VI A",
+      "admissionNumber": "STC-2022-039",
+      "routeId": "route-3",
+      "stopId": "s33",
+      "vehicleId": "bus-3",
+      "parentIds": ["parent-3"]
+    }
+  ],
+  "trips": [
+    {
+      "id": "TRP-1042",
+      "code": "TRP-1042",
+      "title": "Morning pickup",
+      "routeId": "route-1",
+      "vehicleId": "bus-1",
+      "driverId": "driver-1",
+      "attendantId": "attendant-1",
+      "startTime": "07:30",
+      "endTime": "08:15",
+      "status": "scheduled",
+      "driverConfirmed": false,
+      "attendantConfirmed": false,
+      "driverCompletion": false,
+      "attendantCompletion": false,
+      "operationalStatus": "On Schedule"
+    },
+    {
+      "id": "TRP-1043",
+      "code": "TRP-1043",
+      "title": "Morning pickup",
+      "routeId": "route-2",
+      "vehicleId": "bus-2",
+      "driverId": "driver-2",
+      "attendantId": "attendant-2",
+      "startTime": "07:20",
+      "endTime": "08:15",
+      "status": "active",
+      "driverConfirmed": true,
+      "attendantConfirmed": true,
+      "driverCompletion": false,
+      "attendantCompletion": false,
+      "operationalStatus": "On Schedule",
+      "simulatedProgress": 0.48
+    },
+    {
+      "id": "TRP-1045",
+      "code": "TRP-1044",
+      "title": "Afternoon drop-off",
+      "routeId": "route-3",
+      "vehicleId": "bus-3",
+      "driverId": "driver-3",
+      "attendantId": "attendant-3",
+      "startTime": "15:30",
+      "endTime": "16:10",
+      "status": "scheduled",
+      "driverConfirmed": false,
+      "attendantConfirmed": false,
+      "driverCompletion": false,
+      "attendantCompletion": false,
+      "operationalStatus": "On Schedule"
+    },
+    {
+      "id": "TRP-1044",
+      "code": "TRP-1044",
+      "title": "Afternoon drop-off",
+      "routeId": "route-1",
+      "vehicleId": "bus-1",
+      "driverId": "driver-1",
+      "attendantId": "attendant-1",
+      "startTime": "15:30",
+      "endTime": "16:20",
+      "status": "scheduled",
+      "driverConfirmed": false,
+      "attendantConfirmed": false,
+      "driverCompletion": false,
+      "attendantCompletion": false,
+      "operationalStatus": "On Schedule",
+      "recurring": true
+    },
+    {
+      "id": "TRP-1036",
+      "code": "TRP-1036",
+      "title": "Yesterday afternoon drop-off",
+      "routeId": "route-1",
+      "vehicleId": "bus-1",
+      "driverId": "driver-1",
+      "attendantId": "attendant-1",
+      "startTime": "15:30",
+      "endTime": "16:20",
+      "status": "completed",
+      "driverConfirmed": true,
+      "attendantConfirmed": true,
+      "driverCompletion": true,
+      "attendantCompletion": true,
+      "operationalStatus": "On Schedule",
+      "date": "2026-11-22"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ann1",
+      "title": "Examination week transport timings",
+      "message": "Morning pickup times stay unchanged. Afternoon services leave school at 1:30 PM from 25 to 27 November. Please check the revised trip details.",
+      "audience": "school",
+      "publishedAt": "2026-11-23T06:45:00+05:30",
+      "status": "published"
+    }
+  ]
+}

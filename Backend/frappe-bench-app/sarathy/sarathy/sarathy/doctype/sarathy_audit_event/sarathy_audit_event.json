@@ -1,0 +1,66 @@
+{
+  "doctype": "DocType",
+  "name": "Sarathy Audit Event",
+  "module": "Sarathy",
+  "engine": "InnoDB",
+  "field_order": [
+    "school",
+    "actor",
+    "action",
+    "record_id",
+    "detail",
+    "time"
+  ],
+  "fields": [
+    {
+      "fieldname": "school",
+      "label": "School",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "in_list_view": 1,
+      "options": "Sarathy School"
+    },
+    {
+      "fieldname": "actor",
+      "label": "Actor",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "action",
+      "label": "Action",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "record_id",
+      "label": "Record Id",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "detail",
+      "label": "Detail",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "time",
+      "label": "Time",
+      "fieldtype": "Datetime"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1
+    }
+  ],
+  "istable": 0,
+  "track_changes": 1,
+  "allow_rename": 0,
+  "allow_import": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

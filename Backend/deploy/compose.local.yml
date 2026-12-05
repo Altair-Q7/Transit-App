@@ -1,0 +1,71 @@
+name: sarathy
+x-app: &app
+  image: ${SARATHY_IMAGE:-sarathy-backend:0.2.0}
+  restart: unless-stopped
+  environment:
+    PYTHONPATH: /home/frappe/frappe-bench/apps/sarathy
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - ../frappe-bench-app/sarathy:/home/frappe/frappe-bench/apps/sarathy:ro
+  depends_on:
+    db:
+      condition: service_healthy
+    redis-cache:
+      condition: service_started
+    redis-queue:
+      condition: service_started
+services:
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--skip-character-set-client-handshake"]
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Run setup-local.py first}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  redis-cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+  redis-queue:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - queue:/data
+  backend:
+    <<: *app
+    command: ["/home/frappe/frappe-bench/env/bin/gunicorn", "--chdir=/home/frappe/frappe-bench/sites", "--bind=0.0.0.0:8000", "--threads=4", "--workers=2", "--timeout=120", "--preload", "frappe.app:application"]
+  websocket:
+    <<: *app
+    command: ["node", "/home/frappe/frappe-bench/apps/frappe/socketio.js"]
+  worker:
+    <<: *app
+    command: ["bench", "worker", "--queue", "short,default,long"]
+  scheduler:
+    <<: *app
+    command: ["bench", "schedule"]
+  gateway:
+    <<: *app
+    command: ["nginx-entrypoint.sh"]
+    environment:
+      BACKEND: backend:8000
+      SOCKETIO: websocket:9000
+      NGINX_LISTEN_PORT: 8080
+      FRAPPE_SITE_NAME_HEADER: sarathy.local
+      CLIENT_MAX_BODY_SIZE: 11m
+      PROXY_READ_TIMEOUT: 120
+    ports:
+      - "127.0.0.1:8001:8080"
+    depends_on:
+      - backend
+      - websocket
+
+volumes:
+  database:
+  sites:
+  queue:

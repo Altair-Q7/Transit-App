@@ -1,0 +1,133 @@
+{
+  "doctype": "DocType",
+  "name": "Sarathy Location Sample",
+  "module": "Sarathy",
+  "engine": "InnoDB",
+  "field_order": [
+    "school",
+    "trip",
+    "sample_id",
+    "tracking_session",
+    "sequence",
+    "latitude",
+    "longitude",
+    "accuracy",
+    "speed",
+    "speed_known",
+    "heading",
+    "heading_known",
+    "source",
+    "captured_at",
+    "received_at",
+    "fingerprint"
+  ],
+  "fields": [
+    {
+      "fieldname": "school",
+      "label": "School",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "in_list_view": 1,
+      "options": "Sarathy School"
+    },
+    {
+      "fieldname": "trip",
+      "label": "Trip",
+      "fieldtype": "Link",
+      "options": "Sarathy Trip"
+    },
+    {
+      "fieldname": "sample_id",
+      "label": "Sample Id",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "tracking_session",
+      "label": "Tracking Session",
+      "fieldtype": "Link",
+      "options": "Sarathy Tracking Session"
+    },
+    {
+      "fieldname": "sequence",
+      "label": "Sequence",
+      "fieldtype": "Int"
+    },
+    {
+      "fieldname": "latitude",
+      "label": "Latitude",
+      "fieldtype": "Float",
+      "precision": "8"
+    },
+    {
+      "fieldname": "longitude",
+      "label": "Longitude",
+      "fieldtype": "Float",
+      "precision": "8"
+    },
+    {
+      "fieldname": "accuracy",
+      "label": "Accuracy",
+      "fieldtype": "Float",
+      "precision": "8"
+    },
+    {
+      "fieldname": "speed",
+      "label": "Speed",
+      "fieldtype": "Float",
+      "precision": "8"
+    },
+    {
+      "fieldname": "speed_known",
+      "label": "Speed Known",
+      "fieldtype": "Check"
+    },
+    {
+      "fieldname": "heading",
+      "label": "Heading",
+      "fieldtype": "Float",
+      "precision": "8"
+    },
+    {
+      "fieldname": "heading_known",
+      "label": "Heading Known",
+      "fieldtype": "Check"
+    },
+    {
+      "fieldname": "source",
+      "label": "Source",
+      "fieldtype": "Select",
+      "options": "gps\ndemo"
+    },
+    {
+      "fieldname": "captured_at",
+      "label": "Captured At",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "received_at",
+      "label": "Received At",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "fingerprint",
+      "label": "Fingerprint",
+      "fieldtype": "Data"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1
+    }
+  ],
+  "istable": 0,
+  "track_changes": 0,
+  "allow_rename": 0,
+  "allow_import": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

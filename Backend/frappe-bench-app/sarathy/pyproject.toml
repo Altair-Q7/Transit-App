@@ -1,0 +1,14 @@
+[build-system]
+requires = ["flit_core>=3.4,<4"]
+build-backend = "flit_core.buildapi"
+[project]
+name = "sarathy"
+version = "0.2.0"
+description = "School transport and fleet operations for Frappe and ERPNext"
+authors = [{name="Sarathy"}]
+requires-python = ">=3.14"
+license = "AGPL-3.0-only"
+dependencies = []
+[tool.bench.frappe-dependencies]
+frappe = ">=16.50.0,<17.0.0"
+erpnext = ">=16.50.0,<17.0.0"

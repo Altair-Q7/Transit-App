@@ -1,0 +1,80 @@
+{
+  "doctype": "DocType",
+  "name": "Sarathy Incident",
+  "module": "Sarathy",
+  "engine": "InnoDB",
+  "field_order": [
+    "school",
+    "trip",
+    "incident_type",
+    "description",
+    "reporter",
+    "resolved",
+    "resolution",
+    "time"
+  ],
+  "fields": [
+    {
+      "fieldname": "school",
+      "label": "School",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "in_list_view": 1,
+      "options": "Sarathy School"
+    },
+    {
+      "fieldname": "trip",
+      "label": "Trip",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "options": "Sarathy Trip"
+    },
+    {
+      "fieldname": "incident_type",
+      "label": "Incident Type",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "description",
+      "label": "Description",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "reporter",
+      "label": "Reporter",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "resolved",
+      "label": "Resolved",
+      "fieldtype": "Check"
+    },
+    {
+      "fieldname": "resolution",
+      "label": "Resolution",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "time",
+      "label": "Time",
+      "fieldtype": "Datetime"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1
+    }
+  ],
+  "istable": 0,
+  "track_changes": 1,
+  "allow_rename": 0,
+  "allow_import": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

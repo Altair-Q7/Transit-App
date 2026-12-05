@@ -1,0 +1,114 @@
+{
+  "project": "Sarathy",
+  "updated": "2026-12-05",
+  "currentFocus": "Blueprint, native security and isolated installation/restore verification complete. Next implementation: non-demo staff uploads, vehicle photos, school selection and tracking intelligence.",
+  "tasks": [
+    {
+      "id": "blueprint",
+      "task": "Application blueprint and build/completion procedures",
+      "status": "verified",
+      "evidence": "17-page editable Word blueprint; all pages rendered and inspected; 13 internal navigation targets, 5 source links and 2 diagrams checked"
+    },
+    {
+      "id": "backend",
+      "task": "Isolated Frappe + ERPNext backend",
+      "status": "verified",
+      "evidence": "Local API and ERPNext browser sign-in respond; separate sarathy Docker project"
+    },
+    {
+      "id": "demo",
+      "task": "Permanent St. Carlos demo database",
+      "status": "verified",
+      "evidence": "Records retained across host/container restart; one-time seeding"
+    },
+    {
+      "id": "auth",
+      "task": "Shared web/Android authentication and server data",
+      "status": "verified",
+      "evidence": "Live login/MFA, scoped snapshots, persistent server mutations"
+    },
+    {
+      "id": "rules",
+      "task": "Backend roles, tenant isolation and trip lifecycle",
+      "status": "verified",
+      "evidence": "16 real Frappe/MariaDB workflow groups passed 5Dec, including school timezone boundary and multi-school suspension"
+    },
+    {
+      "id": "web",
+      "task": "Real web maps, responsive UI and system dark mode",
+      "status": "verified",
+      "evidence": "29 tests; 40 browser page checks; visible real OSM streets and stops"
+    },
+    {
+      "id": "android_map",
+      "task": "Android release map rendering and dark UI",
+      "status": "verified",
+      "evidence": "Physical A142 shows real streets after release/R8 fix"
+    },
+    {
+      "id": "android_gps",
+      "task": "Actual Android GPS, durable queue and completion",
+      "status": "verified",
+      "evidence": "Physical A142 GPS live ~1.9m; real35s API outage replayed2 queued samples; independent completion and foreground-service stop verified"
+    },
+    {
+      "id": "documents",
+      "task": "Private document upload/download in browser",
+      "status": "verified",
+      "evidence": "Real browser draft/upload/reload/download passed, byte equality; private access denied correctly"
+    },
+    {
+      "id": "erpnext_desk",
+      "task": "Custom ERPNext Super Administrator Desk workspace matching Sarathy",
+      "status": "verified",
+      "evidence": "5Dec:17 platform groups with real HTTP dispatch/signup/boot and repeat-provisioning regressions;18 responsive native Desk pages/MFA/map/CSV passed"
+    },
+    {
+      "id": "hosting",
+      "task": "Portable production image, setup, backup and persistence checks",
+      "status": "verified",
+      "evidence": "5Dec:9 isolated local recovery checks passed; final packaged image, fresh/repeated bootstrap without worker, SQL/files/config restore, restart, StCarlos counts,10filehashes and HTTP MFA/private download; no public hosting verified"
+    },
+    {
+      "id": "release",
+      "task": "Final tested APK and verification report",
+      "status": "verified",
+      "evidence": "Connected1.2.0+4 APK metadata/checksum rechecked; current verification report and instructions complete; physical phone evidence4Dec, five-role live backend test5Dec; development signing/local URL"
+    },
+    {
+      "id": "staff_uploads",
+      "task": "Complete non-demo staff identity and licence binary uploads",
+      "status": "pending",
+      "evidence": "Source audit: clients collect text references; real backend requires a private File attached to Staff Profile"
+    },
+    {
+      "id": "vehicle_photos",
+      "task": "Persist actual vehicle identification photographs",
+      "status": "pending",
+      "evidence": "Source audit: current vehicle photo field records presence only"
+    },
+    {
+      "id": "membership_selection",
+      "task": "School chooser for accounts with several memberships",
+      "status": "pending",
+      "evidence": "Backend supports schoolId and ambiguity rejection; client login has no school selection"
+    },
+    {
+      "id": "tracking_intelligence",
+      "task": "ETA, stop proximity, geofences and route-deviation alerts",
+      "status": "pending",
+      "evidence": "Current ETA is empty and no alert calculation engine exists; Geoapify key alone does not implement it"
+    },
+    {
+      "id": "android_reliability",
+      "task": "Long-shift Android background, battery, reboot and force-stop validation",
+      "status": "pending",
+      "evidence": "Short physical GPS/outage/completion workflow verified; broader device reliability remains unverified"
+    }
+  ],
+  "externalConfiguration": [
+    "Geoapify key required for address search and calculated bus road routing",
+    "Outgoing email required for real-account invitations and OTP delivery",
+    "Public hosting domain/TLS and VPS provisioning are not yet performed"
+  ]
+}

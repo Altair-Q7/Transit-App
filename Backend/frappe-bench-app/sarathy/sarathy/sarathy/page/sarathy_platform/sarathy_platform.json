@@ -1,0 +1,13 @@
+{
+  "doctype": "Page",
+  "name": "sarathy-platform",
+  "page_name": "sarathy-platform",
+  "title": "Sarathy Platform",
+  "module": "Sarathy",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {"role": "Sarathy Platform Administrator"},
+    {"role": "System Manager"}
+  ]
+}

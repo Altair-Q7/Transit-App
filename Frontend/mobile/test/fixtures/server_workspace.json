@@ -1,0 +1,771 @@
+{
+  "currentUser": {
+    "id": "admin-1",
+    "name": "Dr. Meera Nair",
+    "email": "admin@stcarlos.demo",
+    "phone": "9000000001",
+    "role": "schoolAdmin",
+    "schoolId": "SCH-DEMO-001",
+    "schoolName": "St. Carlos Higher Secondary School",
+    "isDemo": true,
+    "contactVerified": true
+  },
+  "school": {
+    "id": "SCH-DEMO-001",
+    "name": "St. Carlos Higher Secondary School",
+    "isDemo": true,
+    "timezone": "Asia/Kolkata",
+    "mandatoryDocumentTypes": [
+      "Registration certificate",
+      "Insurance",
+      "Fitness certificate"
+    ]
+  },
+  "revision": 1,
+  "serverTime": "2026-12-03T14:16:27.732864+00:00",
+  "schools": [
+    {
+      "id": "SCH-DEMO-001",
+      "name": "St. Carlos Higher Secondary School",
+      "isDemo": true,
+      "status": "Active",
+      "city": "Kochi",
+      "email": "transport@stcarlos.example",
+      "phone": "+91 484 555 0100",
+      "address": "School Road, Kakkanad, Kochi",
+      "onboarded": true
+    }
+  ],
+  "administrators": [
+    {
+      "id": "admin-1",
+      "name": "Dr. Meera Nair",
+      "email": "admin@stcarlos.demo",
+      "active": true,
+      "primary": true,
+      "contactVerified": true
+    }
+  ],
+  "staff": [
+    {
+      "id": "attendant-1",
+      "name": "Anitha Raj",
+      "email": "anitha@stcarlos.demo",
+      "phone": "9000000021",
+      "role": "attendant",
+      "status": "Verified",
+      "licence": "",
+      "licenceExpiry": null,
+      "identityDocument": "FICTIONAL-ID-attendant-1",
+      "contactVerified": true,
+      "vehicleIds": [
+        "bus-1"
+      ]
+    },
+    {
+      "id": "attendant-2",
+      "name": "Nisha Menon",
+      "email": "nisha@stcarlos.demo",
+      "phone": "9000000022",
+      "role": "attendant",
+      "status": "Verified",
+      "licence": "",
+      "licenceExpiry": null,
+      "identityDocument": "FICTIONAL-ID-attendant-2",
+      "contactVerified": true,
+      "vehicleIds": [
+        "bus-2"
+      ]
+    },
+    {
+      "id": "attendant-3",
+      "name": "Mary Thomas",
+      "email": "mary@stcarlos.demo",
+      "phone": "9000000023",
+      "role": "attendant",
+      "status": "Verified",
+      "licence": "",
+      "licenceExpiry": null,
+      "identityDocument": "FICTIONAL-ID-attendant-3",
+      "contactVerified": true,
+      "vehicleIds": [
+        "bus-3"
+      ]
+    },
+    {
+      "id": "driver-1",
+      "name": "Ramesh Kumar",
+      "email": "ramesh@stcarlos.demo",
+      "phone": "9000000011",
+      "role": "driver",
+      "status": "Verified",
+      "licence": "DEMO-KL-2025-driver-1",
+      "licenceExpiry": "2028-06-30",
+      "identityDocument": "FICTIONAL-ID-driver-1",
+      "contactVerified": true,
+      "vehicleIds": [
+        "bus-1"
+      ]
+    },
+    {
+      "id": "driver-2",
+      "name": "Suresh Pillai",
+      "email": "suresh@stcarlos.demo",
+      "phone": "9000000012",
+      "role": "driver",
+      "status": "Verified",
+      "licence": "DEMO-KL-2025-driver-2",
+      "licenceExpiry": "2027-10-15",
+      "identityDocument": "FICTIONAL-ID-driver-2",
+      "contactVerified": true,
+      "vehicleIds": [
+        "bus-2"
+      ]
+    },
+    {
+      "id": "driver-3",
+      "name": "Bilal Mohammed",
+      "email": "bilal@stcarlos.demo",
+      "phone": "9000000013",
+      "role": "driver",
+      "status": "Suspended",
+      "licence": "DEMO-KL-2025-driver-3",
+      "licenceExpiry": "2026-11-20",
+      "identityDocument": "FICTIONAL-ID-driver-3",
+      "contactVerified": true,
+      "vehicleIds": [
+        "bus-3"
+      ]
+    },
+    {
+      "id": "manager-1",
+      "name": "Arun Thomas",
+      "email": "fleet@stcarlos.demo",
+      "phone": "9000000002",
+      "role": "fleetManager",
+      "status": "Verified",
+      "licence": "",
+      "licenceExpiry": null,
+      "identityDocument": "FICTIONAL-ID-manager-1",
+      "contactVerified": true,
+      "vehicleIds": []
+    }
+  ],
+  "guardians": [
+    {
+      "id": "parent-1",
+      "name": "James Joseph",
+      "email": "james@stcarlos.demo",
+      "phone": "9000000031",
+      "contactVerified": true,
+      "childIds": [
+        "child-1",
+        "child-2"
+      ],
+      "approvedChildIds": [
+        "child-1",
+        "child-2"
+      ]
+    },
+    {
+      "id": "parent-2",
+      "name": "Priya Menon",
+      "email": "priya@stcarlos.demo",
+      "phone": "9000000032",
+      "contactVerified": true,
+      "childIds": [
+        "child-2"
+      ],
+      "approvedChildIds": [
+        "child-2"
+      ]
+    },
+    {
+      "id": "parent-3",
+      "name": "Fathima Ali",
+      "email": "fathima@stcarlos.demo",
+      "phone": "9000000033",
+      "contactVerified": true,
+      "childIds": [
+        "child-3"
+      ],
+      "approvedChildIds": [
+        "child-3"
+      ]
+    }
+  ],
+  "children": [
+    {
+      "id": "child-1",
+      "name": "Aarav James",
+      "className": "VIII A",
+      "admissionNumber": "STC-2021-014",
+      "routeId": "route-1",
+      "stop": "Civil Station",
+      "initials": "AJ",
+      "approved": true
+    },
+    {
+      "id": "child-2",
+      "name": "Diya Menon",
+      "className": "V B",
+      "admissionNumber": "STC-2023-027",
+      "routeId": "route-2",
+      "stop": "Padamugal",
+      "initials": "DM",
+      "approved": true
+    },
+    {
+      "id": "child-3",
+      "name": "Ishaan Ali",
+      "className": "VI A",
+      "admissionNumber": "STC-2022-039",
+      "routeId": "route-3",
+      "stop": "Thrikkakara Temple",
+      "initials": "IA",
+      "approved": true
+    }
+  ],
+  "vehicles": [
+    {
+      "name": "Bus 01",
+      "year": 2024,
+      "model": "Tata Starbus",
+      "photo": true,
+      "seats": 40,
+      "stage": 4,
+      "engine": "FICTIONAL-ENGINE-bus-1",
+      "chassis": "FICTIONAL-CHASSIS-bus-1",
+      "driverId": "driver-1",
+      "ownership": "School owned",
+      "attendantId": "attendant-1",
+      "fuelPercent": 72,
+      "manufacturer": "Tata Motors",
+      "id": "bus-1",
+      "registration": "KL 07 AB 4821",
+      "status": "Operational",
+      "approved": true,
+      "odometer": 42850
+    },
+    {
+      "name": "Bus 02",
+      "year": 2024,
+      "model": "Ashok Leyland Sunshine",
+      "photo": true,
+      "seats": 40,
+      "stage": 4,
+      "engine": "FICTIONAL-ENGINE-bus-2",
+      "chassis": "FICTIONAL-CHASSIS-bus-2",
+      "driverId": "driver-2",
+      "ownership": "School owned",
+      "attendantId": "attendant-2",
+      "fuelPercent": 72,
+      "manufacturer": "Tata Motors",
+      "id": "bus-2",
+      "registration": "KL 07 CD 4823",
+      "status": "Operational",
+      "approved": true,
+      "odometer": 36720
+    },
+    {
+      "name": "Bus 03",
+      "year": 2024,
+      "model": "Tata Winger",
+      "photo": true,
+      "seats": 26,
+      "stage": 4,
+      "engine": "FICTIONAL-ENGINE-bus-3",
+      "chassis": "FICTIONAL-CHASSIS-bus-3",
+      "driverId": "driver-3",
+      "ownership": "School owned",
+      "attendantId": "attendant-3",
+      "fuelPercent": 72,
+      "manufacturer": "Tata Motors",
+      "id": "bus-3",
+      "registration": "KL 07 EF 4825",
+      "status": "Restricted",
+      "approved": false,
+      "odometer": 51240
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-bus-1-registration",
+      "vehicleId": "bus-1",
+      "name": "Registration certificate",
+      "number": "FICTIONAL-bus-1-registration",
+      "expiry": "2027-12-03",
+      "status": "Verified",
+      "version": 1,
+      "asset": "",
+      "downloadUrl": "http://127.0.0.1:8000/api/v1/documents/doc-bus-1-registration/file"
+    },
+    {
+      "id": "doc-bus-1-insurance",
+      "vehicleId": "bus-1",
+      "name": "Insurance",
+      "number": "FICTIONAL-bus-1-insurance",
+      "expiry": "2027-12-03",
+      "status": "Verified",
+      "version": 1,
+      "asset": "",
+      "downloadUrl": "http://127.0.0.1:8000/api/v1/documents/doc-bus-1-insurance/file"
+    },
+    {
+      "id": "doc-bus-1-fitness",
+      "vehicleId": "bus-1",
+      "name": "Fitness certificate",
+      "number": "FICTIONAL-bus-1-fitness",
+      "expiry": "2027-12-03",
+      "status": "Verified",
+      "version": 1,
+      "asset": "",
+      "downloadUrl": "http://127.0.0.1:8000/api/v1/documents/doc-bus-1-fitness/file"
+    },
+    {
+      "id": "doc-bus-2-registration",
+      "vehicleId": "bus-2",
+      "name": "Registration certificate",
+      "number": "FICTIONAL-bus-2-registration",
+      "expiry": "2027-12-03",
+      "status": "Verified",
+      "version": 1,
+      "asset": "",
+      "downloadUrl": "http://127.0.0.1:8000/api/v1/documents/doc-bus-2-registration/file"
+    },
+    {
+      "id": "doc-bus-2-insurance",
+      "vehicleId": "bus-2",
+      "name": "Insurance",
+      "number": "FICTIONAL-bus-2-insurance",
+      "expiry": "2027-12-03",
+      "status": "Verified",
+      "version": 1,
+      "asset": "",
+      "downloadUrl": "http://127.0.0.1:8000/api/v1/documents/doc-bus-2-insurance/file"
+    },
+    {
+      "id": "doc-bus-2-fitness",
+      "vehicleId": "bus-2",
+      "name": "Fitness certificate",
+      "number": "FICTIONAL-bus-2-fitness",
+      "expiry": "2027-12-03",
+      "status": "Verified",
+      "version": 1,
+      "asset": "",
+      "downloadUrl": "http://127.0.0.1:8000/api/v1/documents/doc-bus-2-fitness/file"
+    },
+    {
+      "id": "doc-bus-3-registration",
+      "vehicleId": "bus-3",
+      "name": "Registration certificate",
+      "number": "FICTIONAL-bus-3-registration",
+      "expiry": "2026-11-30",
+      "status": "Expired",
+      "version": 1,
+      "asset": "",
+      "downloadUrl": "http://127.0.0.1:8000/api/v1/documents/doc-bus-3-registration/file"
+    },
+    {
+      "id": "doc-bus-3-insurance",
+      "vehicleId": "bus-3",
+      "name": "Insurance",
+      "number": "FICTIONAL-bus-3-insurance",
+      "expiry": "2026-11-30",
+      "status": "Expired",
+      "version": 1,
+      "asset": "",
+      "downloadUrl": "http://127.0.0.1:8000/api/v1/documents/doc-bus-3-insurance/file"
+    },
+    {
+      "id": "doc-bus-3-fitness",
+      "vehicleId": "bus-3",
+      "name": "Fitness certificate",
+      "number": "FICTIONAL-bus-3-fitness",
+      "expiry": "2026-11-30",
+      "status": "Expired",
+      "version": 1,
+      "asset": "",
+      "downloadUrl": "http://127.0.0.1:8000/api/v1/documents/doc-bus-3-fitness/file"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-1",
+      "code": "R01",
+      "name": "Route A \u00b7 Kakkanad",
+      "distance": "12.4 km",
+      "geometry": null,
+      "stops": [
+        {
+          "id": "s11",
+          "name": "Vazhakkala Junction",
+          "time": "07:30",
+          "latitude": 10.0123,
+          "longitude": 76.3371
+        },
+        {
+          "id": "s12",
+          "name": "Civil Station",
+          "time": "07:42",
+          "latitude": 10.0155,
+          "longitude": 76.348
+        },
+        {
+          "id": "s13",
+          "name": "Kakkanad Town",
+          "time": "07:55",
+          "latitude": 10.0176,
+          "longitude": 76.3624
+        },
+        {
+          "id": "s14",
+          "name": "St. Carlos School",
+          "time": "08:15",
+          "latitude": 10.0213,
+          "longitude": 76.3692
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "code": "R02",
+      "name": "Route B \u00b7 Edappally",
+      "distance": "15.8 km",
+      "geometry": null,
+      "stops": [
+        {
+          "id": "s21",
+          "name": "Edappally Junction",
+          "time": "07:20",
+          "latitude": 10.0265,
+          "longitude": 76.3074
+        },
+        {
+          "id": "s22",
+          "name": "Palarivattom",
+          "time": "07:35",
+          "latitude": 10.0051,
+          "longitude": 76.3062
+        },
+        {
+          "id": "s23",
+          "name": "Padamugal",
+          "time": "07:50",
+          "latitude": 10.0117,
+          "longitude": 76.3443
+        },
+        {
+          "id": "s24",
+          "name": "St. Carlos School",
+          "time": "08:15",
+          "latitude": 10.0213,
+          "longitude": 76.3692
+        }
+      ]
+    },
+    {
+      "id": "route-3",
+      "code": "R03",
+      "name": "Route C \u00b7 Thrikkakara",
+      "distance": "10.2 km",
+      "geometry": null,
+      "stops": [
+        {
+          "id": "s31",
+          "name": "St. Carlos School",
+          "time": "15:30",
+          "latitude": 10.0471,
+          "longitude": 76.3308
+        },
+        {
+          "id": "s32",
+          "name": "Bharata Mata College",
+          "time": "15:42",
+          "latitude": 10.0402,
+          "longitude": 76.3432
+        },
+        {
+          "id": "s33",
+          "name": "Thrikkakara Temple",
+          "time": "15:55",
+          "latitude": 10.0289,
+          "longitude": 76.3545
+        },
+        {
+          "id": "s34",
+          "name": "University Junction",
+          "time": "16:10",
+          "latitude": 10.0213,
+          "longitude": 76.3692
+        }
+      ]
+    }
+  ],
+  "trips": [
+    {
+      "id": "TRP-1042",
+      "routeId": "route-1",
+      "vehicleId": "bus-1",
+      "driverId": "driver-1",
+      "attendantId": "attendant-1",
+      "title": "Morning pickup",
+      "startTime": "2026-12-03T02:00:00+00:00",
+      "endTime": "2026-12-03T02:45:00+00:00",
+      "status": "scheduled",
+      "driverConfirmed": false,
+      "attendantConfirmed": false,
+      "driverCompletion": false,
+      "attendantCompletion": false,
+      "operationalStatus": "On schedule",
+      "delayMinutes": 0,
+      "recurring": false,
+      "notes": [],
+      "routeSnapshot": null,
+      "locationMode": "gps"
+    },
+    {
+      "id": "TRP-1043",
+      "routeId": "route-2",
+      "vehicleId": "bus-2",
+      "driverId": "driver-2",
+      "attendantId": "attendant-2",
+      "title": "Morning pickup",
+      "startTime": "2026-12-03T01:50:00+00:00",
+      "endTime": "2026-12-03T02:45:00+00:00",
+      "status": "scheduled",
+      "driverConfirmed": false,
+      "attendantConfirmed": false,
+      "driverCompletion": false,
+      "attendantCompletion": false,
+      "operationalStatus": "On schedule",
+      "delayMinutes": 0,
+      "recurring": false,
+      "notes": [],
+      "routeSnapshot": null,
+      "locationMode": "gps"
+    },
+    {
+      "id": "TRP-1045",
+      "routeId": "route-3",
+      "vehicleId": "bus-3",
+      "driverId": "driver-3",
+      "attendantId": "attendant-3",
+      "title": "Afternoon drop-off",
+      "startTime": "2026-12-03T10:00:00+00:00",
+      "endTime": "2026-12-03T10:40:00+00:00",
+      "status": "scheduled",
+      "driverConfirmed": false,
+      "attendantConfirmed": false,
+      "driverCompletion": false,
+      "attendantCompletion": false,
+      "operationalStatus": "On schedule",
+      "delayMinutes": 0,
+      "recurring": false,
+      "notes": [],
+      "routeSnapshot": null,
+      "locationMode": "gps"
+    },
+    {
+      "id": "TRP-1044",
+      "routeId": "route-1",
+      "vehicleId": "bus-1",
+      "driverId": "driver-1",
+      "attendantId": "attendant-1",
+      "title": "Afternoon drop-off",
+      "startTime": "2026-12-03T10:00:00+00:00",
+      "endTime": "2026-12-03T10:50:00+00:00",
+      "status": "scheduled",
+      "driverConfirmed": false,
+      "attendantConfirmed": false,
+      "driverCompletion": false,
+      "attendantCompletion": false,
+      "operationalStatus": "On schedule",
+      "delayMinutes": 0,
+      "recurring": true,
+      "notes": [],
+      "routeSnapshot": null,
+      "locationMode": "gps"
+    },
+    {
+      "id": "TRP-1036",
+      "routeId": "route-1",
+      "vehicleId": "bus-1",
+      "driverId": "driver-1",
+      "attendantId": "attendant-1",
+      "title": "Yesterday afternoon drop-off",
+      "startTime": "2026-12-02T10:00:00+00:00",
+      "endTime": "2026-12-02T10:50:00+00:00",
+      "status": "completed",
+      "driverConfirmed": true,
+      "attendantConfirmed": true,
+      "driverCompletion": true,
+      "attendantCompletion": true,
+      "operationalStatus": "On schedule",
+      "delayMinutes": 0,
+      "recurring": false,
+      "notes": [],
+      "routeSnapshot": {
+        "id": "route-1",
+        "code": "R01",
+        "name": "Route A \u00b7 Kakkanad",
+        "stops": [
+          {
+            "id": "s11",
+            "name": "Vazhakkala Junction",
+            "time": "07:30",
+            "latitude": 10.0123,
+            "longitude": 76.3371
+          },
+          {
+            "id": "s12",
+            "name": "Civil Station",
+            "time": "07:42",
+            "latitude": 10.0155,
+            "longitude": 76.348
+          },
+          {
+            "id": "s13",
+            "name": "Kakkanad Town",
+            "time": "07:55",
+            "latitude": 10.0176,
+            "longitude": 76.3624
+          },
+          {
+            "id": "s14",
+            "name": "St. Carlos School",
+            "time": "08:15",
+            "latitude": 10.0213,
+            "longitude": 76.3692
+          }
+        ],
+        "distance": "12.4 km",
+        "geometry": null
+      },
+      "locationMode": "gps"
+    }
+  ],
+  "incidents": [],
+  "announcements": [
+    {
+      "id": "ann1",
+      "title": "Welcome to the permanent St. Carlos demo",
+      "message": "This fictional school is a persistent testing environment. Changes and trip history are retained. GPS sharing begins only when the assigned Driver enables it.",
+      "audience": "Whole school",
+      "routeId": null,
+      "time": "2026-12-03T09:13:11.045719+00:00",
+      "status": "Published",
+      "history": []
+    }
+  ],
+  "maintenance": [],
+  "notifications": [
+    {
+      "id": "15d8c44c-675e-4894-bae4-a8c9e45f4380",
+      "title": "Permanent demo workspace",
+      "message": "St. Carlos data is stored in PostgreSQL and survives application restarts.",
+      "time": "2026-12-03T09:13:11.590408+00:00",
+      "routeId": null,
+      "read": false
+    }
+  ],
+  "audit": [
+    {
+      "action": "Permanent demo school created",
+      "detail": "One-time seed. All people, documents and school coordinates are fictional. No live location has been fabricated.",
+      "time": "2026-12-03T09:13:11.048701+00:00",
+      "actor": "System",
+      "recordId": "SCH-DEMO-001"
+    },
+    {
+      "action": "Password login accepted",
+      "detail": "MFA pending",
+      "time": "2026-12-03T09:15:06.630735+00:00",
+      "actor": "Dr. Meera Nair",
+      "recordId": "admin-1"
+    },
+    {
+      "action": "MFA login completed",
+      "detail": "",
+      "time": "2026-12-03T09:15:06.648919+00:00",
+      "actor": "Dr. Meera Nair",
+      "recordId": "admin-1"
+    },
+    {
+      "action": "Password login accepted",
+      "detail": "Password verified",
+      "time": "2026-12-03T09:15:06.918468+00:00",
+      "actor": "Ramesh Kumar",
+      "recordId": "driver-1"
+    },
+    {
+      "action": "Password login accepted",
+      "detail": "MFA pending",
+      "time": "2026-12-03T09:15:07.182636+00:00",
+      "actor": "Alex Morgan",
+      "recordId": "super-1"
+    },
+    {
+      "action": "MFA login completed",
+      "detail": "",
+      "time": "2026-12-03T09:15:07.192650+00:00",
+      "actor": "Alex Morgan",
+      "recordId": "super-1"
+    },
+    {
+      "action": "Password login accepted",
+      "detail": "MFA pending",
+      "time": "2026-12-03T09:15:07.345506+00:00",
+      "actor": "Arun Thomas",
+      "recordId": "manager-1"
+    },
+    {
+      "action": "MFA login completed",
+      "detail": "",
+      "time": "2026-12-03T09:15:07.358431+00:00",
+      "actor": "Arun Thomas",
+      "recordId": "manager-1"
+    },
+    {
+      "action": "Password login accepted",
+      "detail": "MFA pending",
+      "time": "2026-12-03T14:16:27.544704+00:00",
+      "actor": "Dr. Meera Nair",
+      "recordId": "admin-1"
+    },
+    {
+      "action": "MFA login completed",
+      "detail": "",
+      "time": "2026-12-03T14:16:27.557124+00:00",
+      "actor": "Dr. Meera Nair",
+      "recordId": "admin-1"
+    }
+  ],
+  "tracking": [],
+  "config": {
+    "city": "Kochi",
+    "code": "SCH-DEMO-001",
+    "email": "transport@stcarlos.example",
+    "phone": "+91 484 555 0100",
+    "address": "School Road, Kakkanad, Kochi",
+    "fictional": true,
+    "onboarded": true,
+    "reminderDays": [
+      30,
+      15,
+      7
+    ],
+    "demoSeedVersion": 1,
+    "mandatoryDocumentTypes": [
+      "Registration certificate",
+      "Insurance",
+      "Fitness certificate"
+    ],
+    "locationUpdateSeconds": 10,
+    "locationStaleSeconds": 30,
+    "mapStyleLightUrl": "http://127.0.0.1:8000/api/v1/maps/style.json?theme=light",
+    "mapStyleDarkUrl": "http://127.0.0.1:8000/api/v1/maps/style.json?theme=dark",
+    "geoapifyConfigured": false,
+    "persistent": true
+  }
+}

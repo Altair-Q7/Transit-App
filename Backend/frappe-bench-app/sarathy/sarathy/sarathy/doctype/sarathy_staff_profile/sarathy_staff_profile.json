@@ -1,0 +1,82 @@
+{
+  "doctype": "DocType",
+  "name": "Sarathy Staff Profile",
+  "module": "Sarathy",
+  "engine": "InnoDB",
+  "field_order": [
+    "school",
+    "user",
+    "role",
+    "status",
+    "identity_document",
+    "licence",
+    "licence_expiry",
+    "reason"
+  ],
+  "fields": [
+    {
+      "fieldname": "school",
+      "label": "School",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "in_list_view": 1,
+      "options": "Sarathy School"
+    },
+    {
+      "fieldname": "user",
+      "label": "User",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "options": "User"
+    },
+    {
+      "fieldname": "role",
+      "label": "Role",
+      "fieldtype": "Select",
+      "options": "fleetManager\ndriver\nattendant"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "default": "Not Submitted",
+      "options": "Not Submitted\nSubmitted\nUnder Review\nVerified\nRejected\nSuspended"
+    },
+    {
+      "fieldname": "identity_document",
+      "label": "Identity Document",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "licence",
+      "label": "Licence",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "licence_expiry",
+      "label": "Licence Expiry",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "reason",
+      "label": "Reason",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1
+    }
+  ],
+  "istable": 0,
+  "track_changes": 1,
+  "allow_rename": 0,
+  "allow_import": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

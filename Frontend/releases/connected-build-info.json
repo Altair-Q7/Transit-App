@@ -1,0 +1,17 @@
+{
+  "version": "1.2.0",
+  "versionCode": 4,
+  "artifact": "sarathy-connected-demo-1.2.0.apk",
+  "sha256": "bb4f72d45d62a1a1c70a57879498922f73b51a113b12c0b3c9d2ea26bb87004a",
+  "bytes": 105113555,
+  "apiBaseUrl": "http://127.0.0.1:8001",
+  "backend": "Frappe + ERPNext",
+  "mode": "USB/local connected permanent demo",
+  "signing": "Development signing key; installation testing, not a store release",
+  "verified": [
+    "Flutter analysis clean",
+    "70 tests passed; opt-in live test separate",
+    "Physical Android real map/GPS/offline replay/independent completion",
+    "Release APK installed on A142"
+  ]
+}

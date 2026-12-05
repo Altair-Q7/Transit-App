@@ -1,0 +1,172 @@
+{
+  "doctype": "DocType",
+  "name": "Sarathy Trip",
+  "module": "Sarathy",
+  "engine": "InnoDB",
+  "field_order": [
+    "school",
+    "route",
+    "vehicle",
+    "driver",
+    "attendant",
+    "title",
+    "start_time",
+    "end_time",
+    "status",
+    "driver_confirmed",
+    "attendant_confirmed",
+    "driver_completed",
+    "attendant_completed",
+    "recurring",
+    "replacement_required",
+    "interruption_reason",
+    "location_mode",
+    "operational_status",
+    "delay_minutes",
+    "notes_json",
+    "route_snapshot_json"
+  ],
+  "fields": [
+    {
+      "fieldname": "school",
+      "label": "School",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "in_list_view": 1,
+      "options": "Sarathy School"
+    },
+    {
+      "fieldname": "route",
+      "label": "Route",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "options": "Sarathy Route"
+    },
+    {
+      "fieldname": "vehicle",
+      "label": "Vehicle",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "options": "Sarathy Vehicle"
+    },
+    {
+      "fieldname": "driver",
+      "label": "Driver",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "options": "User"
+    },
+    {
+      "fieldname": "attendant",
+      "label": "Attendant",
+      "fieldtype": "Link",
+      "reqd": 1,
+      "options": "User"
+    },
+    {
+      "fieldname": "title",
+      "label": "Title",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "start_time",
+      "label": "Start Time",
+      "fieldtype": "Datetime",
+      "reqd": 1
+    },
+    {
+      "fieldname": "end_time",
+      "label": "End Time",
+      "fieldtype": "Datetime",
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "default": "scheduled",
+      "reqd": 1,
+      "options": "scheduled\nready\nactive\ninterrupted\ncompletionPending\ncompleted\ncancelled"
+    },
+    {
+      "fieldname": "driver_confirmed",
+      "label": "Driver Confirmed",
+      "fieldtype": "Check"
+    },
+    {
+      "fieldname": "attendant_confirmed",
+      "label": "Attendant Confirmed",
+      "fieldtype": "Check"
+    },
+    {
+      "fieldname": "driver_completed",
+      "label": "Driver Completed",
+      "fieldtype": "Check"
+    },
+    {
+      "fieldname": "attendant_completed",
+      "label": "Attendant Completed",
+      "fieldtype": "Check"
+    },
+    {
+      "fieldname": "recurring",
+      "label": "Recurring",
+      "fieldtype": "Check"
+    },
+    {
+      "fieldname": "replacement_required",
+      "label": "Replacement Required",
+      "fieldtype": "Check"
+    },
+    {
+      "fieldname": "interruption_reason",
+      "label": "Interruption Reason",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "location_mode",
+      "label": "Location Mode",
+      "fieldtype": "Select",
+      "default": "gps",
+      "options": "gps\ndemo"
+    },
+    {
+      "fieldname": "operational_status",
+      "label": "Operational Status",
+      "fieldtype": "Data",
+      "default": "On schedule"
+    },
+    {
+      "fieldname": "delay_minutes",
+      "label": "Delay Minutes",
+      "fieldtype": "Int"
+    },
+    {
+      "fieldname": "notes_json",
+      "label": "Notes Json",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "route_snapshot_json",
+      "label": "Route Snapshot Json",
+      "fieldtype": "Long Text"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1
+    }
+  ],
+  "istable": 0,
+  "track_changes": 1,
+  "allow_rename": 0,
+  "allow_import": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

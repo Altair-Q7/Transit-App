@@ -1,0 +1,1 @@
+MapLibre GL JS 6.20.0, from the locked Frontend/web npm dependency. BSD-3-Clause license retained in maplibre-LICENSE.txt. ESM .mjs filenames/import suffixes are renamed .js for compatibility with the pinned ERPNext nginx MIME map. Source-map comments are omitted; runtime code is unchanged. CSS copied from the same release.

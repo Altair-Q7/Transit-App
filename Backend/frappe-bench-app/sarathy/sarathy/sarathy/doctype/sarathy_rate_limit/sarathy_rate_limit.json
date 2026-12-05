@@ -1,0 +1,45 @@
+{
+  "doctype": "DocType",
+  "name": "Sarathy Rate Limit",
+  "module": "Sarathy",
+  "engine": "InnoDB",
+  "field_order": [
+    "key",
+    "window_end",
+    "attempts"
+  ],
+  "fields": [
+    {
+      "fieldname": "key",
+      "label": "Key",
+      "fieldtype": "Data",
+      "unique": 1
+    },
+    {
+      "fieldname": "window_end",
+      "label": "Window End",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "attempts",
+      "label": "Attempts",
+      "fieldtype": "Int"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1
+    }
+  ],
+  "istable": 0,
+  "track_changes": 0,
+  "allow_rename": 0,
+  "allow_import": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

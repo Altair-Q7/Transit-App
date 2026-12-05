@@ -1,0 +1,21 @@
+# Generated application outputs and local tools
+**/node_modules/
+**/dist/
+**/coverage/
+**/.dart_tool/
+**/build/
+**/.gradle/
+**/.kotlin/
+**/local.properties
+**/key.properties
+**/*.jks
+**/*.keystore
+**/*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+# Generated test artifacts; keep source and reproducible verification scripts.
+qa/artifacts/
+releases/*.apk
+releases/*.aab
