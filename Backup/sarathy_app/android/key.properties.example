@@ -1,5 +1,0 @@
-# Copy to key.properties and use your own upload keystore before a release.
-storePassword=your-keystore-password
-keyPassword=your-key-password
-keyAlias=upload
-storeFile=/absolute/path/to/upload-keystore.jks
