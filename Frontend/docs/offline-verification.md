@@ -12,6 +12,7 @@ Frappe + ERPNext; the Flutter/React connected adapters remain available.
 | Android builds | Offline 1.3.0+5 and connected release builds completed |
 | Offline APK inspection | Separate `in.sarathy.schooldemo.offline` identity; signature verifies; no Internet or device-location permission |
 | Android offline workflow | Android 16 emulator, airplane mode, Wi-Fi/data disabled: all five logins, persisted announcement, independent crew presence/start/completion and Parent trip history passed across cold starts |
+| Final APK update | Updated release installed over the workflow-tested build; cold sign-in, dark theme and completed-trip SQLite data retained with networking still disabled |
 | Connected APK inspection | Original `in.sarathy.schooldemo` identity and connected network/GPS permissions retained |
 | Browser offline workflow | Networking disabled: cached reload, school edit, both administrator logins, cross-tab suspension/reactivation, fresh browser process and retained school data passed |
 | Browser request check | No backend calls, external requests or page errors in the offline workflow |
@@ -26,6 +27,8 @@ and Android maps are explicitly illustrative; no offline demonstration is claime
 to measure actual GPS, compute real arrival times or synchronize separate devices.
 The physical phone reported USB debugging as unauthorised; this release's device
 checks used the emulator. No new physical-phone installation is claimed.
+Per-account notification persistence is covered with both explicit and default
+account selection. The ordinary Flutter suite was rerun after that regression fix.
 
 ## Reproduce
 

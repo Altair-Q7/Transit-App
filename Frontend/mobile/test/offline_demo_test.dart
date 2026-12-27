@@ -202,7 +202,7 @@ void main() {
       expect(state.visibleNotifications.single.read, isFalse);
       await close(state);
       state = await open();
-      state.signIn(UserRole.parent, accountId: 'parent-1');
+      state.signIn(UserRole.parent); // The default account must retain reads too.
       expect(state.visibleNotifications.single.read, isTrue);
       state.signOut();
       state.signIn(UserRole.parent, accountId: 'parent-2');

@@ -703,7 +703,7 @@ class AppState extends ChangeNotifier {
       }
     }
     if (role != null) {
-      final read = _demoNotificationReads[accountId] ?? const <String>{};
+      final read = _demoNotificationReads[this.accountId] ?? const <String>{};
       for (final n in notifications) {
         n.read = read.contains(n.id);
       }
