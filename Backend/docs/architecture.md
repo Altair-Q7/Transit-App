@@ -8,7 +8,7 @@ The full, editable [application blueprint](../../Frontend/docs/blueprint/Sarathy
 - React/TypeScript: School Administrator portal; earlier platform view retained as reference.
 - Native ERPNext Desk: selected Super Administrator interface at `/desk/sarathy-platform`, authored in `Frontend/erpnext-desk/src/`.
 
-All clients share the custom Sarathy Frappe application alongside ERPNext. MariaDB stores school records; the Frappe sites volume retains private files, configuration and encryption keys. Redis, workers and the scheduler support background work. A gateway serves HTTP and assets; production adds Caddy for HTTPS. The retired FastAPI prototype is not started.
+All clients share the custom Sarathy Frappe application alongside ERPNext. MariaDB stores school records; the Frappe sites volume retains private files, configuration and encryption keys. Redis, workers and the scheduler support background work. A gateway serves HTTP and assets; production adds Caddy for HTTPS. The retired FastAPI prototype is preserved in Git history and a verified external archive, outside the active source tree. See [repository maintenance](../../Frontend/docs/repository-maintenance.md).
 
 ## Request and authority flow
 

@@ -4,6 +4,25 @@
   font-weight: 400;
   font-display: swap;
 }
+.offline-demo-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #d3b34f;
+  border-radius: 10px;
+  background: #fff8dc;
+  color: #554518;
+}
+.offline-demo-banner svg { flex-shrink: 0; margin-top: 3px; }
+.offline-demo-banner small { display: block; margin-top: 3px; color: inherit; }
+.offline-demo-banner.storage-warning { border-color: #c17b73; background: #fff0ed; color: #7b3028; }
+@media (prefers-color-scheme: dark) {
+  .offline-demo-banner { background: #332e1d; color: #f2dfa1; border-color: #776432; }
+  .offline-demo-banner.storage-warning { background: #382321; color: #ffc5bd; border-color: #87564e; }
+}
+.demo-account-address { overflow-wrap: anywhere; }
 @font-face {
   font-family: Sarathy;
   src: url("/fonts/Poppins-Medium.ttf") format("truetype");

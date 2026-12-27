@@ -1,50 +1,90 @@
-"""Bundle native Desk frontend sources into the installable Frappe application.
+"""Package native Desk sources, or check that checked-in copies are current.
 
-Edit Frontend/erpnext-desk/src. Backend copies are deployment artifacts, allowing
-Frappe to serve the UI without a separate React server or Node runtime.
+Edit Frontend/erpnext-desk/src. Run after npm ci in Frontend/web to reproduce the
+locked MapLibre runtime. A backend-only setup may retain its packaged vendor
+files when Node dependencies are absent. --check requires the locked package.
 """
 
-from pathlib import Path
+import argparse
 import json
+from pathlib import Path
+import re
 import shutil
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "Frontend/erpnext-desk/src"
 APP = ROOT / "Backend/frappe-bench-app/sarathy/sarathy"
-for source, destination in [
-    ("platform.js", "public/js/platform.js"),
-    ("platform.css", "public/css/platform.css"),
-    ("page.js", "sarathy/page/sarathy_platform/sarathy_platform.js"),
-]:
-    target = APP / destination
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(SOURCE / source, target)
-fonts = ROOT / "Frontend/mobile/assets/fonts"
-for name in [
-    "Poppins-Regular.ttf",
-    "Poppins-Medium.ttf",
-    "Poppins-SemiBold.ttf",
-    "Poppins-Bold.ttf",
-    "OFL.txt",
-]:
-    shutil.copyfile(fonts / name, APP / "public/fonts" / name)
-shutil.copyfile(
-    ROOT / "Frontend/mobile/assets/brand-mark.png", APP / "public/brand-mark.png"
-)
-package = ROOT / "Frontend/web/node_modules/maplibre-gl"
-if package.exists():
-    version = json.loads((package / "package.json").read_text())["version"]
-    vendor = APP / "public/vendor"
-    vendor.mkdir(exist_ok=True)
-    for path in (package / "dist").glob("*.mjs"):
-        text = path.read_text().replace(".mjs", ".js")
-        text = "\n".join(
-            x for x in text.splitlines() if not x.startswith("//# sourceMappingURL=")
+SOURCE = ROOT / "Frontend/erpnext-desk/src"
+PACKAGE = ROOT / "Frontend/web/node_modules/maplibre-gl"
+RUNTIME_MODULES = ["maplibre-gl.mjs", "maplibre-gl-worker.mjs"]
+OBSOLETE_MODULES = [
+    "maplibre-gl-dev.js",
+    "maplibre-gl-worker-dev.js",
+    "maplibre-gl-shared-dev.js",
+    "maplibre-gl-shared.js",
+]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--check", action="store_true", help="Compare without modifying files")
+args = parser.parse_args()
+
+
+def populate(destination):
+    files = []
+
+    def copy(source, relative):
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+        files.append(relative)
+
+    for source, relative in [
+        ("platform.js", "public/js/platform.js"),
+        ("platform.css", "public/css/platform.css"),
+        ("page.js", "sarathy/page/sarathy_platform/sarathy_platform.js"),
+    ]:
+        copy(SOURCE / source, relative)
+    for name in [
+        "Poppins-Regular.ttf",
+        "Poppins-Medium.ttf",
+        "Poppins-SemiBold.ttf",
+        "Poppins-Bold.ttf",
+        "OFL.txt",
+    ]:
+        copy(ROOT / "Frontend/mobile/assets/fonts" / name, "public/fonts/" + name)
+    copy(ROOT / "Frontend/mobile/assets/brand-mark.png", "public/brand-mark.png")
+    if not PACKAGE.exists():
+        if args.check:
+            parser.error("Run npm ci in Frontend/web before checking vendor reproducibility.")
+        print("Using already-packaged MapLibre runtime; Node dependency is not installed.")
+        return files
+    version = json.loads((PACKAGE / "package.json").read_text())["version"]
+    vendor = destination / "public/vendor"
+    vendor.mkdir(parents=True, exist_ok=True)
+    # The minified entry chooses worker-dev only when its own URL ends -dev.js.
+    # Desk always imports maplibre-gl.js, which uses maplibre-gl-worker.js.
+    # No shared chunk is imported by these two self-contained runtime modules.
+    for name in RUNTIME_MODULES:
+        text = (PACKAGE / "dist" / name).read_text().replace(".mjs", ".js")
+        relative_imports = re.findall(
+            r"(?:from\s*|import\s*\()\s*[\"'](\.[^\"']+)[\"']", text
         )
-        (vendor / (path.stem + ".js")).write_text(text + "\n")
-    shutil.copyfile(package / "dist/maplibre-gl.css", vendor / "maplibre-gl.css")
-    shutil.copyfile(package / "LICENSE.txt", vendor / "maplibre-LICENSE.txt")
-    (vendor / "version.json").write_text(
+        allowed = {"./" + Path(module).stem + ".js" for module in RUNTIME_MODULES}
+        unknown = sorted(set(relative_imports) - allowed)
+        if unknown:
+            raise SystemExit(
+                "MapLibre has new runtime imports; review the package whitelist before upgrading: "
+                + ", ".join(unknown)
+            )
+        text = "\n".join(
+            line for line in text.splitlines() if not line.startswith("//# sourceMappingURL=")
+        )
+        relative = "public/vendor/" + Path(name).stem + ".js"
+        (destination / relative).write_text(text + "\n")
+        files.append(relative)
+    copy(PACKAGE / "dist/maplibre-gl.css", "public/vendor/maplibre-gl.css")
+    copy(PACKAGE / "LICENSE.txt", "public/vendor/maplibre-LICENSE.txt")
+    relative = "public/vendor/version.json"
+    (destination / relative).write_text(
         json.dumps(
             {
                 "package": "maplibre-gl",
@@ -56,8 +96,33 @@ if package.exists():
         )
         + "\n"
     )
+    files.append(relative)
+    return files
+
+
+if args.check:
+    with tempfile.TemporaryDirectory(prefix="sarathy-desk-check-") as folder:
+        staging = Path(folder)
+        expected = populate(staging)
+        mismatches = [
+            relative
+            for relative in expected
+            if not (APP / relative).is_file()
+            or (APP / relative).read_bytes() != (staging / relative).read_bytes()
+        ]
+        mismatches.extend(
+            "public/vendor/" + name
+            for name in OBSOLETE_MODULES
+            if (APP / "public/vendor" / name).exists()
+        )
+        if mismatches:
+            raise SystemExit(
+                "Packaged Desk assets are stale. Run Backend/scripts/sync-desk-assets.py:\n"
+                + "\n".join(mismatches)
+            )
+    print("Packaged Desk sources, fonts and locked MapLibre runtime match.")
 else:
-    print(
-        "Using already-packaged MapLibre assets; npm dependency is not installed locally."
-    )
-print("Sarathy Desk sources and assets copied into the Frappe deployment package.")
+    populate(APP)
+    for name in OBSOLETE_MODULES:
+        (APP / "public/vendor" / name).unlink(missing_ok=True)
+    print("Sarathy Desk sources and runtime assets copied into the Frappe package.")

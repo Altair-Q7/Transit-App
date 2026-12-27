@@ -1,6 +1,14 @@
 # Sarathy development checklist
 
-Updated 5 December 2026. The machine-readable companion is `Backend/development-status.json`. A checked task has verification evidence; it does not mean public deployment is complete.
+Updated 27 December 2026. The machine-readable companion is `Backend/development-status.json`. A checked task has verification evidence; it does not mean public deployment is complete.
+
+- [x] Persistent offline Android demo with a separate package and shared SQLite school records.
+- [x] Explicit offline React build with shared administrator records, bundled fonts/maps and static offline cache.
+- [x] Prepared `demo/` folder, release APK and launcher for offline and actual connected workspaces.
+- [x] Verify actual native ERPNext and connected School Administrator sign-in from the launcher.
+- [x] Verify the offline Android release in airplane mode across all roles, restarts, shared notices and independent trip completion.
+- [x] Archive retired prototype and unused assets before removing active duplicates; preserve original reference folders and Git history.
+- [x] Verify current-path CI commands locally, including an isolated fresh ERPNext install, repeated setup and 50 integration groups.
 
 - [x] Complete application blueprint and build/completion procedures; Word document visually checked.
 - [x] Isolated Frappe + ERPNext backend.
@@ -22,7 +30,11 @@ Updated 5 December 2026. The machine-readable companion is `Backend/development-
 - [ ] Implement ETA, stop proximity, geofence and route-deviation calculations.
 - [ ] Verify long Android shifts, battery policies, reboot and force-stop recovery.
 
-Current work: the [application blueprint](blueprint/Sarathy-Application-Blueprint.docx) is complete. Native Frappe dispatch restrictions and all four backend suites passed (50 groups). Native Desk passed 18 responsive checks; React passed 40 navigation checks; Flutter’s five-role live integration passed. Isolated recovery passed 9 checks and release reporting is complete. Next implementation starts with non-demo staff uploads. The blueprint records the starting baseline; this checklist tracks subsequent progress.
+Current work: [offline demo and repository verification](offline-verification.md).
+The [application blueprint](blueprint/Sarathy-Application-Blueprint.docx) records
+the starting baseline; this checklist tracks subsequent progress. Earlier dated
+checks above remain historical evidence. Current connected five-role Flutter
+integration and isolated backend suites were rerun on 27 December.
 
 Remaining implementation: complete non-demo staff file uploads, persisted vehicle photos, multi-school login selection, and ETA/proximity/deviation alerting. These require code, not just provider credentials.
 

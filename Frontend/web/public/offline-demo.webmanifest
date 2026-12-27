@@ -1,0 +1,12 @@
+{
+  "name": "Sarathy Offline Demo",
+  "short_name": "Sarathy Demo",
+  "description": "Fictional school transportation workflows stored on this device.",
+  "id": "./offline-demo",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141b20",
+  "theme_color": "#ffc400",
+  "icons": [{ "src": "demo-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

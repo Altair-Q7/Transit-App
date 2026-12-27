@@ -382,7 +382,7 @@ class SettingsScreen extends StatelessWidget {
                       builder: (context) => AlertDialog(
                         title: Text('Start fresh?'),
                         content: Text(
-                          'This clears the current session’s changes and restores the sample school data.',
+                          'This clears this device’s saved demo changes and restores the fictional school and original account passwords.',
                         ),
                         actions: [
                           TextButton(
@@ -421,7 +421,7 @@ class SettingsScreen extends StatelessWidget {
               Text(
                 state.serverMode
                     ? 'Sarathy · Connected school transport\nSchool data is saved on the server. St. Carlos is a permanent fictional testing school. Driver GPS runs only during assigned active trips, with an Android foreground notification. Parents see only approved child routes.'
-                    : 'Android frontend demonstration · v1.1.0\nFictional school and people. All actions stay in local memory and reset when the app restarts. Maps, OTP and connectivity are simulated. No location is collected and no external messages are sent.',
+                    : 'Sarathy offline demonstration\nFictional school and people. Changes are saved on this device and shared across demo role logins. They remain after restarting until you reset the demo. Maps, verification codes and connectivity are simulated; no real location or external messages are sent.',
                 style: TextStyle(
                   fontSize: 11,
                   color: AppPalette.of(context).muted,
@@ -508,7 +508,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             return;
           }
           Navigator.pop(context);
-          showFeedback(context, 'Password updated for this local session.');
+          showFeedback(context, 'Demo password updated on this device.');
         },
         child: Text('Update password'),
       ),
@@ -556,7 +556,7 @@ class HelpScreen extends StatelessWidget {
       ...const [
         (
           'How do I switch demo roles?',
-          'Open your profile and sign out. Choose another role and account. Your local trip confirmations and reports remain available until you reset or restart the demo.',
+          'Open your profile and sign out. Choose another role and account. All roles use the same saved school on this device. Trip confirmations, notices and reports remain after signing out or restarting, until you reset the demo.',
         ),
         (
           'Why can’t I start my trip?',

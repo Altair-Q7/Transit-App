@@ -7,6 +7,40 @@ class ConnectionBanner extends StatelessWidget {
   final AppState state;
   @override
   Widget build(BuildContext context) {
+    if (state.offlineDemo) {
+      final p = AppPalette.of(context);
+      return Material(
+        color: state.offlineStorageError != null
+            ? p.dangerSurface
+            : p.surfaceRaised,
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.offline_bolt_outlined,
+                  size: 16,
+                  color: state.offlineStorageError != null
+                      ? p.danger
+                      : p.warning,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    state.offlineStorageError ??
+                        state.offlineRecoveryNotice ??
+                        'OFFLINE DEMO · Saved on this device · Simulated location',
+                    style: TextStyle(fontSize: 10, color: p.text),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     if (!state.serverMode || state.role == null) return const SizedBox.shrink();
     final p = AppPalette.of(context);
     return Material(

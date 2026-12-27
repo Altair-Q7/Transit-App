@@ -411,7 +411,7 @@ class _AuthScreenState extends State<AuthScreen> {
       }),
       SizedBox(height: 20),
       _demoNote(
-        'Password changes remain in memory for this demo session and reset when the app restarts.',
+        'Offline demo passwords are saved on this device. Reset the demo workspace to restore the original accounts.',
       ),
     ],
     'invite' => [

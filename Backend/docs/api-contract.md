@@ -1,6 +1,6 @@
 # Frappe API contract
 
-This is the current contract after the approved Frappe + ERPNext switch. The retired FastAPI prototype under `../prototypes/fastapi` is not used.
+This is the current contract after the approved Frappe + ERPNext switch. The retired FastAPI prototype is preserved in Git history and a verified external archive; it is outside the active app tree. See [repository maintenance](../../Frontend/docs/repository-maintenance.md).
 
 ## Transport and identity
 

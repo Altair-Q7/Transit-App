@@ -1,8 +1,26 @@
 {
   "project": "Sarathy",
-  "updated": "2026-12-05",
-  "currentFocus": "Blueprint, native security and isolated installation/restore verification complete. Next implementation: non-demo staff uploads, vehicle photos, school selection and tracking intelligence.",
+  "updated": "2026-12-27",
+  "currentFocus": "Persistent offline demos, a prepared demo folder and current-path CI. Connected Frappe architecture retained. Production feature gaps remain listed below.",
   "tasks": [
+    {
+      "id": "offline_demo",
+      "task": "Persistent standalone Android and browser demonstrations",
+      "status": "verified",
+      "evidence": "27Dec: Flutter analysis and 76 tests, 34 React tests, both release APK variants and both web builds passed; browser offline reload, cross-role persistence and cross-tab suspension/reactivation verified"
+    },
+    {
+      "id": "demo_folder",
+      "task": "Ready-to-use demo folder with native ERPNext and connected school links",
+      "status": "verified",
+      "evidence": "27Dec: launcher APK download, real Frappe school sign-in/session restore and native custom ERPNext MFA/Schools page passed; six ERPNext launcher safety tests passed"
+    },
+    {
+      "id": "repository_cleanup",
+      "task": "Safe active-source cleanup and current application CI",
+      "status": "verified_locally",
+      "evidence": "31 retired/unused/generated files archived or retained in Git before removal; original requirements/design/branding/test evidence preserved. Isolated image, repeated setup and 50 real Frappe/MariaDB groups passed. GitHub CI result is recorded separately."
+    },
     {
       "id": "blueprint",
       "task": "Application blueprint and build/completion procedures",

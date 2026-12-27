@@ -4,10 +4,12 @@ import 'package:flutter/foundation.dart';
 import 'api_client.dart';
 import 'tracking_service.dart';
 import 'models.dart';
+import 'offline_demo_store.dart';
 
 part 'school_admin_state.dart';
 part 'invitation_state.dart';
 part 'connected_state.dart';
+part 'offline_demo_state.dart';
 
 /// Shared screen state: explicit offline preview, or authoritative server state.
 class AppState extends ChangeNotifier {
@@ -16,6 +18,91 @@ class AppState extends ChangeNotifier {
     _seed();
     seedAdministration();
   }
+  OfflineDemoStore? _offlineStore;
+  Future<void> _offlineWrites = Future<void>.value();
+  bool _offlineDisposed = false;
+  final Map<String, Set<String>> _demoNotificationReads = {};
+  String? offlineStorageError, offlineRecoveryNotice;
+  bool get offlineDemo => _offlineStore != null;
+
+  /// One durable fictional school per installation, shared by every demo role.
+  /// Starting this mode never constructs an API client or requests location.
+  static Future<AppState> loadOfflineDemo({OfflineDemoStore? store}) async {
+    final persistence = store ?? SqliteOfflineDemoStore();
+    AppState state;
+    try {
+      final saved = await persistence.read();
+      state = AppState(
+        demoTime: saved == null
+            ? null
+            : DateTime.parse(saved['clock'] as String),
+      );
+      if (saved != null) state._restoreDemoSnapshot(saved);
+    } catch (error) {
+      if (error is! FormatException &&
+          error is! TypeError &&
+          error is! RangeError &&
+          error is! StateError) {
+        await persistence.close();
+        rethrow;
+      }
+      // Keep the original bytes before replacing a corrupt/unsupported record.
+      // Storage failures propagate to the retry screen instead of erasing data.
+      try {
+        await persistence.preserveUnreadableSnapshot();
+      } catch (_) {
+        await persistence.close();
+        rethrow;
+      }
+      state = AppState();
+      state.offlineRecoveryNotice =
+          'Saved demo data could not be read. A fresh school was loaded; the '
+          'previous snapshot is retained locally for recovery.';
+    }
+    state._offlineStore = persistence;
+    try {
+      await persistence.write(state._demoSnapshot());
+    } catch (_) {
+      state._offlineStore = null;
+      await persistence.close();
+      rethrow;
+    }
+    return state;
+  }
+
+  Future<void> flushOfflineDemo() => _offlineWrites;
+
+  Future<void> closeOfflineDemo() async {
+    final store = _offlineStore;
+    _offlineStore = null;
+    await _offlineWrites;
+    await store?.close();
+  }
+
+  @override
+  void notifyListeners() {
+    final store = _offlineStore;
+    if (store != null && !_offlineDisposed) {
+      final snapshot =
+          jsonDecode(jsonEncode(_demoSnapshot())) as Map<String, dynamic>;
+      _offlineWrites = _offlineWrites
+          .then((_) => store.write(snapshot))
+          .then((_) {
+            if (offlineStorageError != null && !_offlineDisposed) {
+              offlineStorageError = null;
+              super.notifyListeners();
+            }
+          })
+          .catchError((Object error) {
+            offlineStorageError =
+                'Changes could not be saved on this device. Free some storage and '
+                'try another action before closing the app.';
+            if (!_offlineDisposed) super.notifyListeners();
+          });
+    }
+    super.notifyListeners();
+  }
+
   String schoolName = 'St. Carlos Higher Secondary School';
   void _changed() => notifyListeners();
   String schoolId = 'SCH-DEMO-001';
@@ -118,6 +205,7 @@ class AppState extends ChangeNotifier {
 
   void recoverPassword(String id, String value) {
     _passwords[id] = value;
+    notifyListeners();
   }
 
   bool darkMode = false, notificationsEnabled = true, connected = true;
@@ -614,6 +702,12 @@ class AppState extends ChangeNotifier {
         selectedChildId = approvedChildren.first.id;
       }
     }
+    if (role != null) {
+      final read = _demoNotificationReads[accountId] ?? const <String>{};
+      for (final n in notifications) {
+        n.read = read.contains(n.id);
+      }
+    }
     notifyListeners();
   }
 
@@ -681,6 +775,7 @@ class AppState extends ChangeNotifier {
       return;
     }
     notifications.firstWhere((n) => n.id == id).read = true;
+    if (role != null) (_demoNotificationReads[accountId] ??= {}).add(id);
     notifyListeners();
   }
 
@@ -691,6 +786,7 @@ class AppState extends ChangeNotifier {
     }
     for (final n in visibleNotifications) {
       n.read = true;
+      if (role != null) (_demoNotificationReads[accountId] ??= {}).add(n.id);
     }
     notifyListeners();
   }
@@ -1204,6 +1300,8 @@ class AppState extends ChangeNotifier {
 
   @override
   void dispose() {
+    _offlineDisposed = true;
+    unawaited(closeOfflineDemo());
     _workspacePoll?.cancel();
     gps?.dispose();
     api?.dispose();
@@ -1237,7 +1335,10 @@ class AppState extends ChangeNotifier {
   void resetDemo() {
     if (serverMode) return;
     role = null;
+    connected = true;
     _passwords.clear();
+    _demoNotificationReads.clear();
+    offlineRecoveryNotice = null;
     _invitations.clear();
     _invitationSequence = 0;
     _locationTimes.clear();

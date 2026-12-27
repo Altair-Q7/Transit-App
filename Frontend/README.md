@@ -48,7 +48,17 @@ Crew presence/completion comes from independently signed-in accounts. Manager/ad
 
 ## Preview mode
 
-Omit the API base URL to run the original local UI preview. Preview state is separate from the server's St. Carlos tenant. It cannot demonstrate server permissions, shared persistence or real GPS. Failed server requests never fall back to a local fake save. Database reset controls are disabled in connected mode.
+The [standalone offline demo](docs/offline-demo.md) now saves a fictional school
+across restarts and role changes. Build Android with
+`--dart-define=SARATHY_OFFLINE_DEMO=true` to install **Sarathy Demo** alongside the
+connected app. React provides `npm run build:demo` and `npm run preview:demo` for
+a separate browser build with its own cached static shell.
+
+Android roles share one SQLite dataset per installation; web administrator roles
+share one browser dataset. These local copies remain separate from the server's
+St. Carlos tenant. Maps and movement are explicitly simulated. Connected builds
+continue to enforce server permissions and real GPS; a failed server request
+never falls back to a fake save. Database reset controls stay disabled there.
 
 ## Code structure
 

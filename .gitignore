@@ -18,5 +18,26 @@ node_modules/
 .next/
 .idea/
 .DS_Store
+# Regenerable build and tool output
+dist/
+dist-demo/
+.gradle/
+.kotlin/
+.ruff_cache/
+*.tsbuildinfo
+*.log
+*.apk
+*.aab
+*.jks
+*.keystore
+**/local.properties
+**/key.properties
+Frontend/releases/*.zip
+# Ready-to-run local demo artifacts are reproducible and published as releases.
+demo/android/
+demo/offline-web/
+demo/desktop-admin/
+demo/*.zip
+demo/runtime/
 # Keep local business plans out of the public source repository.
 docs/design/*.pdf

@@ -1,0 +1,25 @@
+{
+  "version": "1.3.0-offline",
+  "versionCode": 5,
+  "artifact": "sarathy-offline-demo-1.3.0.apk",
+  "sha256": "26825707cfdab1b1ed9b71f431650e7c1e9fadf013d0ee7b76eb93a5c54f7154",
+  "bytes": 100312319,
+  "package": "in.sarathy.schooldemo.offline",
+  "label": "Sarathy Demo",
+  "mode": "Standalone offline SQLite demonstration",
+  "signing": "Development installation certificate",
+  "networkPermission": false,
+  "locationPermissions": false,
+  "persistence": "One fictional school per installation, shared across role logins",
+  "verified": [
+    "Flutter analysis clean;76 tests passed",
+    "Connected five-role live integration passed",
+    "Release build and APK identity/permission inspection passed",
+    "Browser offline cache, role switching, cross-tab state and cold browser restart passed",
+    "Android 16 emulator airplane-mode five-role workflows, persistent notice and independent crew completion passed",
+    "Prepared launcher, actual native ERPNext MFA and connected School Administrator session restore passed"
+  ],
+  "webArtifact": "sarathy-offline-web-1.3.0.zip",
+  "webSha256": "1b3c5db71c35d7b4ea938c6dd9adb13880a2efdd861d430ed622655022fa98bc",
+  "webBytes": 2776516
+}

@@ -44,7 +44,9 @@ export class ApiError extends Error {
 const TOKEN_KEY = "sarathy-refresh-session-v1";
 export const API_PROVIDER =
   import.meta.env.VITE_API_PROVIDER === "frappe" ? "frappe" : "rest";
-export const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "").trim();
+export const API_BASE = import.meta.env.VITE_OFFLINE_DEMO === "true"
+  ? ""
+  : (import.meta.env.VITE_API_BASE_URL ?? "").trim();
 export const requestId = () =>
   globalThis.crypto?.randomUUID?.() ??
   `web-${Date.now()}-${Math.random().toString(36).slice(2)}`;

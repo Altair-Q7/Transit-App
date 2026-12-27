@@ -14,6 +14,29 @@ St. Carlos is a permanent server demo tenant. Closing the tab, signing out or re
 
 With `VITE_API_BASE_URL` empty, the website is an explicit offline interface preview. Its browser records and demo MFA are separate from the persistent database. A connection error never switches a connected session into that preview.
 
+## Standalone offline demo
+
+```sh
+npm ci
+npm run build:demo
+npm run preview:demo
+```
+
+Open `http://127.0.0.1:4174`. The separate `dist-demo/` output can also be served by any static server on localhost or HTTPS. Keep the first page open until the banner says **Ready to reopen without internet**. The browser then reopens the cached application without a server connection. A first visit on a new browser still needs access to the static files; for installation with no first-load network, use the separate Android offline APK.
+
+| Role | Demo email |
+| --- | --- |
+| School Administrator | `admin@stcarlos.demo` |
+| Platform Super Administrator | `platform@sarathy.demo` |
+
+Both accounts use password `Sarathy@123` and simulated verification code `246810`. The login page can fill the selected credentials. These are fictional local sessions, not real authentication. The platform screen is the React demo counterpart of the connected native ERPNext workspace.
+
+The offline build forces the API URL off even if an environment file contains one. Its illustrative map, images and Poppins fonts are bundled. It has no live GPS, road routing, external tiles, mail or push dependency. School settings, students, staff, vehicles, routes, trips, notices and audit records share one saved dataset across the two roles. Sign out through the profile menu to switch roles. Changes survive reload and are propagated to other tabs on the same browser origin. Different devices/browsers have independent local data.
+
+The existing `sarathy-web-local-v2` save is retained. An unreadable save is copied to browser recovery storage before the seed is restored, with a download button shown in the workspace. A full/unavailable browser store produces an explicit warning and keeps changes in memory for that session. **Reset local demo data** requires confirmation and affects only that browser's fictional demo.
+
+The dedicated service worker caches only the emitted static demo files. API URLs, requests with authorization, writes, external URLs and query-bearing URLs are never handled by it. A connected build unregisters this demo worker if later served at the same origin. Prefer separate origins/ports for connected and offline deployments.
+
 ## Where to read the code
 
 - `src/api/client.ts`: Frappe/REST transport, server login and MFA, refresh/logout, uploads and downloads. Access tokens stay in memory; the rotating refresh token lives in this tab's session storage.
@@ -33,6 +56,7 @@ While a signed-in tab is visible, its scoped workspace refreshes every five seco
 ```sh
 npm test
 npm run build
+npm run build:demo
 ```
 
 The test runner intentionally isolates offline regression fixtures from `.env.local`. Connected tests inject a server transport and cover actual RPC payloads, MFA/refresh, role restrictions, uploads, server-authoritative records, denied saves, concurrent changes, map coordinates and permanent demo safeguards. These tests do not claim to verify Android GPS or live tile-provider availability.

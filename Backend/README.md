@@ -45,7 +45,7 @@ The other existing fixture accounts remain available. Native ERPNext `Administra
 | `scripts/` | Setup, private configuration, QA and backups |
 | `tests/` | Real Frappe/MariaDB tests using disposable UUID tenants |
 | `docs/` | API, architecture, hosting and verification notes |
-| `prototypes/fastapi/` | Retired prototype retained as history; not started |
+| Git history and verified external archive | Retired FastAPI prototype preserved outside the active app tree |
 
 The source schemas are shipped as DocType JSON. `scripts/generate-doctypes.py` is a development helper; edit/review the shipped schemas deliberately before migrating an existing database.
 

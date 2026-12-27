@@ -1,5 +1,23 @@
 # Android testing artifacts
 
+## Standalone offline demo 1.3.0
+
+`sarathy-offline-demo-1.3.0.apk` is the separately installable **Sarathy Demo**,
+package `in.sarathy.schooldemo.offline`, build code 5. It uses bundled fictional
+records, SQLite persistence, local role logins and simulated maps. It requests
+no internet or device-location permission. It can coexist with the connected app.
+
+See [the offline demo guide](../docs/offline-demo.md) for accounts, a complete
+cross-role demonstration, reset/recovery and build commands. The metadata and
+checksum are `offline-build-info.json` and `OFFLINE-SHA256SUMS`. The web counterpart
+is packaged separately as `sarathy-offline-web-1.3.0.zip`.
+
+Build binaries are ignored by Git. GitHub Actions uploads the APK and web build
+as downloadable workflow artifacts. Local release files are generated from the
+same source. These are development-signed testing builds.
+
+## Connected build baseline
+
 Current connected build: **1.2.0 (4)**, package `in.sarathy.schooldemo`.
 
 - `sarathy-connected-demo-1.2.0.apk`: Flutter release APK connected to the persistent Frappe + ERPNext demo.

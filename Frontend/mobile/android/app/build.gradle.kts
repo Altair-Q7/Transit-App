@@ -1,8 +1,17 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// One source tree, two installable identities. The normal connected build keeps
+// its existing package and manifest; demo builds cannot replace its app data.
+val offlineDemo = (project.findProperty("dart-defines") as? String)
+    ?.split(",")
+    ?.map { String(Base64.getDecoder().decode(it), Charsets.UTF_8) }
+    ?.contains("SARATHY_OFFLINE_DEMO=true") == true
 
 android {
     namespace = "in.sarathy.schooldemo"
@@ -16,13 +25,17 @@ android {
 
     defaultConfig {
         // Separate identity for this fictional school frontend demonstration.
-        applicationId = "in.sarathy.schooldemo"
+        applicationId = if (offlineDemo) "in.sarathy.schooldemo.offline" else "in.sarathy.schooldemo"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        versionName = flutter.versionName + if (offlineDemo) "-offline" else ""
+    }
+
+    if (offlineDemo) {
+        sourceSets.getByName("main").manifest.srcFile("src/offline/AndroidManifest.xml")
     }
 
     buildTypes {

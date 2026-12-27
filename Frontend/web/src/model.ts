@@ -341,7 +341,7 @@ export function initialState(): State {
       attendant: b.attendantId,
       status: b.approved ? "Approved" : "Blocked",
       docs: docs(!b.approved),
-      photo: "school-buses.png",
+      photo: `${b.id}.png`,
       stage: 5,
     })),
     notices: [

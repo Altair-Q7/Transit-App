@@ -1,4 +1,5 @@
 import { ApiClient, type Challenge } from "./api/client";
+import { OFFLINE_DEMO } from "./offline-demo";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Activity,
@@ -217,7 +218,7 @@ export default function Login({
           <span />
           {api
             ? "CONNECTED TRANSPORT WORKSPACE"
-            : "LOCAL FRONTEND DEMONSTRATION"}
+            : OFFLINE_DEMO ? "OFFLINE SCHOOL DEMO" : "LOCAL FRONTEND DEMONSTRATION"}
         </span>
         <div className="login-form-wrap">
           <span className="login-form-icon">
@@ -366,6 +367,7 @@ export default function Login({
                     Password: <code>Sarathy@123</code> · Demo code:{" "}
                     <code>246810</code>
                   </p>
+                  {!api && <p className="demo-account-address">{expected}</p>}
                   <button
                     onClick={() => {
                       setEmail(expected);
@@ -379,8 +381,9 @@ export default function Login({
               <div className="invite-note">
                 <Mail size={17} />
                 <span>
-                  Access is invitation only. Contact your administrator for an
-                  invitation.
+                  {api
+                    ? "Access is invitation only. Contact your administrator for an invitation."
+                    : "Use either fictional administrator account. Both roles share the same saved school records in this browser."}
                 </span>
               </div>
             </>

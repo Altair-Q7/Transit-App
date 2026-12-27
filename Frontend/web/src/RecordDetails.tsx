@@ -121,6 +121,7 @@ export default function Detail({
   const reasonField = (label = "Decision reason") => (
     <Field label={label}>
       <textarea
+        aria-label={label}
         rows={2}
         value={reason}
         onChange={(e) => setReason(e.target.value)}

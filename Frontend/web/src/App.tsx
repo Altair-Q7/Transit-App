@@ -8,6 +8,8 @@ import PlatformPages from "./PlatformPages";
 import WorkspaceSettings from "./WorkspaceSettings";
 import Detail from "./RecordDetails";
 import Login from "./AuthScreen";
+import OfflineDemoBanner from "./OfflineDemoBanner";
+import { DEMO_STORAGE, DEMO_ROLE_STORAGE, demoRecoveryKey, parseDemoState, readDemoRole, readDemoState, writeDemoState } from "./offline-demo";
 import { useEffect, useState, useRef, type ReactNode } from "react";
 import {
   Activity,
@@ -81,7 +83,6 @@ import {
   type Bus,
 } from "./model";
 const defaultApi = API_BASE ? new ApiClient(API_BASE) : null;
-const STORAGE = "sarathy-web-local-v2";
 const menuSchool = [
   ["Dashboard", LayoutDashboard],
   ["Students & Parents", Users],
@@ -107,12 +108,7 @@ const menuPlatform = [
   ["Platform Settings", Settings],
 ] as const;
 function readState() {
-  try {
-    const saved = localStorage.getItem(STORAGE);
-    return saved ? (JSON.parse(saved) as State) : initialState();
-  } catch {
-    return initialState();
-  }
+  return readDemoState() ?? initialState();
 }
 const subtitles: Record<string, string> = {
   Dashboard: "Your school transportation, at a glance.",
@@ -152,8 +148,10 @@ export default function App({
     api ? emptyConnectedState() : readState(),
   );
   const [role, setRole] = useState<Role | null>(() =>
-    api ? null : (sessionStorage.getItem("sarathy-web-role") as Role) || null,
+    api ? null : readDemoRole(),
   );
+  const [demoSaved, setDemoSaved] = useState(true);
+  const [demoRecovery, setDemoRecovery] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [invitation, setInvitation] = useState<Record<string, any> | null>(
     null,
@@ -251,8 +249,25 @@ export default function App({
   const school = state.schools[0];
   const schoolSuspended = school.status === "Suspended";
   useEffect(() => {
-    if (!api) localStorage.setItem(STORAGE, JSON.stringify(state));
+    if (!api) {
+      setDemoSaved(writeDemoState(state));
+      setDemoRecovery(demoRecoveryKey());
+    }
   }, [state]);
+  useEffect(() => {
+    if (api) return;
+    const changed = (event: StorageEvent) => {
+      if (event.key !== DEMO_STORAGE && event.key !== null) return;
+      const saved = event.key === null ? initialState() : parseDemoState(event.newValue);
+      if (saved) {
+        stateRef.current = saved;
+        setState(saved);
+        setDemoSaved(true);
+      }
+    };
+    window.addEventListener("storage", changed);
+    return () => window.removeEventListener("storage", changed);
+  }, [api]);
   useEffect(() => {
     if (toast) {
       const timer = setTimeout(() => setToast(""), 4500);
@@ -260,7 +275,8 @@ export default function App({
     }
   }, [toast]);
   const change: Change = async (fn, action, record, detailText = "") => {
-    if (!platform && schoolSuspended) {
+    const snapshot = api || !demoSaved ? stateRef.current : readDemoState() ?? stateRef.current;
+    if (!platform && snapshot.schools[0].status === "Suspended") {
       setToast(
         "School operations are suspended. Platform reactivation is required.",
       );
@@ -310,13 +326,14 @@ export default function App({
         setBusy(false);
       }
     }
-    setState((prev) => {
-      const next = structuredClone(prev);
-      fn(next);
-      recordAudit(next, actor, action, record, detailText);
-      return next;
-    });
-    setToast(action + " · saved in this browser");
+    const next = structuredClone(snapshot);
+    fn(next);
+    recordAudit(next, actor, action, record, detailText);
+    stateRef.current = next;
+    const saved = writeDemoState(next);
+    setState(next);
+    setDemoSaved(saved);
+    setToast(action + (saved ? " · saved in this browser" : " · used for this session; browser storage is unavailable"));
     return true;
   };
   const nav = (next: string) => {
@@ -424,18 +441,14 @@ export default function App({
               return;
             }
             setRole(r);
-            sessionStorage.setItem("sarathy-web-role", r);
-            setState((p) => {
-              const n = structuredClone(p);
-              recordAudit(
-                n,
-                r === "School Administrator" ? "Dr. Meera Nair" : "Alex Morgan",
-                "Demo login",
-                "Local session",
-                "Password and OTP flow simulated",
-              );
-              return n;
-            });
+            try { sessionStorage.setItem(DEMO_ROLE_STORAGE, r); } catch { /* Session-only browser. */ }
+            const next = structuredClone((demoSaved ? readDemoState() : null) ?? stateRef.current);
+            recordAudit(next,
+              r === "School Administrator" ? "Dr. Meera Nair" : "Alex Morgan",
+              "Demo login", "Local session", "Password and OTP flow simulated");
+            stateRef.current = next;
+            setDemoSaved(writeDemoState(next));
+            setState(next);
           }}
         />
         {connectionError && (
@@ -1039,6 +1052,7 @@ export default function App({
             </div>
           </header>
           <main>
+            {!api && <OfflineDemoBanner saved={demoSaved} recovery={demoRecovery} />}
             <div className="breadcrumbs">
               <span>{platform ? "Platform" : state.config.schoolName}</span>
               <ChevronRight size={12} />
@@ -1249,7 +1263,7 @@ export default function App({
                   }
                   setState(emptyConnectedState());
                 }
-                sessionStorage.removeItem("sarathy-web-role");
+                try { sessionStorage.removeItem(DEMO_ROLE_STORAGE); } catch { /* Session-only browser. */ }
                 setRole(null);
                 setDetail(null);
                 nav("Dashboard");
@@ -1324,7 +1338,10 @@ export default function App({
               <button
                 className="button danger-button"
                 onClick={() => {
-                  setState(initialState());
+                  const restored = initialState();
+                  stateRef.current = restored;
+                  setDemoSaved(writeDemoState(restored));
+                  setState(restored);
                   setResetOpen(false);
                   setDetail(null);
                   setToast("Local demonstration restored");
